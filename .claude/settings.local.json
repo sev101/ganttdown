@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ones.com)",
+      "Bash(go build:*)",
+      "Bash(go run:*)",
+      "Bash(ls:*)",
+      "Bash(go test:*)",
+      "Bash(./ganttdown:*)",
+      "Bash(go clean:*)"
+    ]
+  }
+}

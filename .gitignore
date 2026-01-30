@@ -1,0 +1,20 @@
+# Binary (root only; do not ignore cmd/ganttdown/)
+/ganttdown
+/ganttdown.exe
+
+# Build artifacts
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test output
+*.svg
+!examples/*.svg

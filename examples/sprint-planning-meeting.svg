@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="720" viewBox="0 0 980 720">
+  <defs>
+    <style type="text/css">
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 600; fill: #333333; }
+      .section { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #666666; }
+      .task-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #333333; }
+      .task-id { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #4A90D9; font-weight: 600; }
+      .assignee { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #888888; }
+      .timeline-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #333333; text-anchor: middle; }
+      .grid-line { stroke: #E0E0E0; stroke-width: 1; }
+      .section-line { stroke: #E0E0E0; stroke-width: 2; }
+      .task-bar { rx: 4; ry: 4; }
+      .task-bar-pending { fill: #4A90D9; }
+      .task-bar-in-progress { fill: #F5A623; }
+      .task-bar-completed { fill: #7CB342; }
+      .task-bar-overdue { fill: #D0021B; }
+      .bar-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: white; text-anchor: middle; font-weight: 500; }
+      .today-line { stroke: #FF6B6B; stroke-width: 2; stroke-dasharray: 6,4; }
+      .today-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; fill: #FF6B6B; text-anchor: middle; font-weight: 500; }
+      .dependency-line { stroke: #9E9E9E; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#9E9E9E"/>
+    </marker>
+    <marker id="arrow-9E9E9E" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#9E9E9E"/>
+    </marker>
+    <marker id="arrow-6B7280" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrow-78909C" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#78909C"/>
+    </marker>
+    <marker id="arrow-8D6E63" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#8D6E63"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="150" y="25" class="title">Sprint Planning – Q1 Week 4</text>
+  <rect x="300" y="35" width="660" height="25" fill="#F5F5F5"/>
+  <text x="360" y="52" class="timeline-label">Jan 26</text>
+  <text x="540" y="52" class="timeline-label">Feb 1</text>
+  <text x="570" y="52" class="timeline-label">Feb 2</text>
+  <text x="780" y="52" class="timeline-label">Feb 9</text>
+  <line x1="360" y1="60" x2="360" y2="700" class="grid-line"/>
+  <line x1="570" y1="60" x2="570" y2="700" class="grid-line"/>
+  <line x1="780" y1="60" x2="780" y2="700" class="grid-line"/>
+  <line x1="420" y1="55" x2="420" y2="700" class="today-line"/>
+  <text x="420" y="50" class="today-label">Today</text>
+  <g class="dependencies">
+    <path d="M480,120 H520 Q525,120 525,125 V155 Q525,160 520,160 H420" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  </g>
+  <text x="10" y="85" class="section">Immediate Actions</text>
+  <line x1="0" y1="100" x2="980" y2="100" class="section-line"/>
+  <text x="15" y="124" class="task-id">1.</text>
+  <text x="45" y="124" class="task-label">Review and prioritize custo...</text>
+  <text x="45" y="136" class="assignee">@alex</text>
+  <rect x="450" y="108" width="30" height="24" class="task-bar task-bar-completed"/>
+  <line x1="0" y1="140" x2="1300" y2="140" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="164" class="task-id">2.</text>
+  <text x="45" y="164" class="task-label">Update sprint board with ne...</text>
+  <text x="45" y="176" class="assignee">@alex</text>
+  <rect x="420" y="148" width="90" height="24" class="task-bar task-bar-in-progress"/>
+  <text x="465" y="164" class="bar-text">3d</text>
+  <line x1="0" y1="180" x2="1300" y2="180" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="204" class="task-id">3.</text>
+  <text x="45" y="204" class="task-label">Schedule follow-up with pro...</text>
+  <text x="45" y="216" class="assignee">@maria</text>
+  <rect x="480" y="188" width="60" height="24" class="task-bar task-bar-pending"/>
+  <text x="510" y="204" class="bar-text">2d</text>
+  <line x1="0" y1="220" x2="1300" y2="220" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="10" y="245" class="section">Bug Fixes</text>
+  <line x1="0" y1="260" x2="980" y2="260" class="section-line"/>
+  <text x="15" y="284" class="task-id">4.</text>
+  <text x="45" y="284" class="task-label">Fix login timeout issue</text>
+  <text x="45" y="296" class="assignee">@david</text>
+  <rect x="480" y="268" width="150" height="24" class="task-bar task-bar-pending"/>
+  <text x="555" y="284" class="bar-text">5d</text>
+  <line x1="0" y1="300" x2="1300" y2="300" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="324" class="task-id">5.</text>
+  <text x="45" y="324" class="task-label">Resolve payment processing ...</text>
+  <text x="45" y="336" class="assignee">@david</text>
+  <rect x="420" y="308" width="150" height="24" class="task-bar task-bar-in-progress"/>
+  <text x="495" y="324" class="bar-text">5d</text>
+  <line x1="0" y1="340" x2="1300" y2="340" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="364" class="task-id">6.</text>
+  <text x="45" y="364" class="task-label">Patch security vulnerabilit...</text>
+  <text x="45" y="376" class="assignee">@david</text>
+  <rect x="330" y="348" width="120" height="24" class="task-bar task-bar-overdue"/>
+  <text x="390" y="364" class="bar-text">4d</text>
+  <line x1="0" y1="380" x2="1300" y2="380" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="10" y="405" class="section">Feature Work</text>
+  <line x1="0" y1="420" x2="980" y2="420" class="section-line"/>
+  <text x="15" y="444" class="task-id">7.</text>
+  <text x="45" y="444" class="task-label">Add export functionality to...</text>
+  <text x="45" y="456" class="assignee">@sophie</text>
+  <rect x="480" y="428" width="210" height="24" class="task-bar task-bar-pending"/>
+  <text x="585" y="444" class="bar-text">7d</text>
+  <line x1="0" y1="460" x2="1300" y2="460" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="484" class="task-id">8.</text>
+  <text x="45" y="484" class="task-label">Improve mobile responsiveness</text>
+  <text x="45" y="496" class="assignee">@sophie</text>
+  <rect x="600" y="468" width="240" height="24" class="task-bar task-bar-pending"/>
+  <text x="720" y="484" class="bar-text">8d</text>
+  <line x1="0" y1="500" x2="1300" y2="500" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="524" class="task-id">9.</text>
+  <text x="45" y="524" class="task-label">Implement dark mode toggle</text>
+  <text x="45" y="536" class="assignee">@sophie</text>
+  <rect x="660" y="508" width="240" height="24" class="task-bar task-bar-pending"/>
+  <text x="780" y="524" class="bar-text">8d</text>
+  <line x1="0" y1="540" x2="1300" y2="540" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="10" y="565" class="section">Documentation &amp; Testing</text>
+  <line x1="0" y1="580" x2="980" y2="580" class="section-line"/>
+  <text x="15" y="604" class="task-id">10.</text>
+  <text x="45" y="604" class="task-label">Update API documentation</text>
+  <text x="45" y="616" class="assignee">@alex</text>
+  <rect x="330" y="588" width="120" height="24" class="task-bar task-bar-completed"/>
+  <text x="390" y="604" class="bar-text">4d</text>
+  <line x1="0" y1="620" x2="1300" y2="620" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="644" class="task-id">11.</text>
+  <text x="45" y="644" class="task-label">Write integration tests for...</text>
+  <text x="45" y="656" class="assignee">@david</text>
+  <rect x="540" y="628" width="210" height="24" class="task-bar task-bar-pending"/>
+  <text x="645" y="644" class="bar-text">7d</text>
+  <line x1="0" y1="660" x2="1300" y2="660" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="684" class="task-id">12.</text>
+  <text x="45" y="684" class="task-label">Create user guide for new f...</text>
+  <text x="45" y="696" class="assignee">@maria</text>
+  <rect x="660" y="668" width="210" height="24" class="task-bar task-bar-pending"/>
+  <text x="765" y="684" class="bar-text">7d</text>
+  <line x1="0" y1="700" x2="1300" y2="700" stroke="#E0E0E0" stroke-width="0.5"/>
+</svg>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="640" viewBox="0 0 1520 640">
+  <defs>
+    <style type="text/css">
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 600; fill: #333333; }
+      .section { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #666666; }
+      .task-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #333333; }
+      .task-id { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #4A90D9; font-weight: 600; }
+      .assignee { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #888888; }
+      .timeline-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #333333; text-anchor: middle; }
+      .grid-line { stroke: #E0E0E0; stroke-width: 1; }
+      .section-line { stroke: #E0E0E0; stroke-width: 2; }
+      .task-bar { rx: 4; ry: 4; }
+      .task-bar-pending { fill: #4A90D9; }
+      .task-bar-in-progress { fill: #F5A623; }
+      .task-bar-completed { fill: #7CB342; }
+      .task-bar-overdue { fill: #D0021B; }
+      .bar-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: white; text-anchor: middle; font-weight: 500; }
+      .today-line { stroke: #FF6B6B; stroke-width: 2; stroke-dasharray: 6,4; }
+      .today-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; fill: #FF6B6B; text-anchor: middle; font-weight: 500; }
+      .dependency-line { stroke: #9E9E9E; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#9E9E9E"/>
+    </marker>
+    <marker id="arrow-9E9E9E" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#9E9E9E"/>
+    </marker>
+    <marker id="arrow-6B7280" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrow-78909C" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#78909C"/>
+    </marker>
+    <marker id="arrow-8D6E63" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#8D6E63"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="150" y="25" class="title">Feature Demo - MVP Complete</text>
+  <rect x="300" y="35" width="1200" height="25" fill="#F5F5F5"/>
+  <text x="420" y="52" class="timeline-label">Jan 13</text>
+  <text x="630" y="52" class="timeline-label">Jan 20</text>
+  <text x="840" y="52" class="timeline-label">Jan 27</text>
+  <text x="990" y="52" class="timeline-label">Feb 1</text>
+  <text x="1050" y="52" class="timeline-label">Feb 3</text>
+  <text x="1260" y="52" class="timeline-label">Feb 10</text>
+  <text x="1470" y="52" class="timeline-label">Feb 17</text>
+  <line x1="420" y1="60" x2="420" y2="620" class="grid-line"/>
+  <line x1="630" y1="60" x2="630" y2="620" class="grid-line"/>
+  <line x1="840" y1="60" x2="840" y2="620" class="grid-line"/>
+  <line x1="1050" y1="60" x2="1050" y2="620" class="grid-line"/>
+  <line x1="1260" y1="60" x2="1260" y2="620" class="grid-line"/>
+  <line x1="1470" y1="60" x2="1470" y2="620" class="grid-line"/>
+  <g class="dependencies">
+    <path d="M780,120 H970 Q975,120 975,125 V155 Q975,160 970,160 H780" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M960,160 H982 Q987,160 987,165 V195 Q987,200 992,200 H990" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1050,320 H1150 Q1155,320 1155,325 V355 Q1155,360 1150,360 H870" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1140,472 H1240 Q1245,472 1245,477 V515 Q1245,520 1240,520 H1140" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1140,488 H1162 Q1167,488 1167,493 V587 Q1167,592 1172,592 H1260" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1230,512 H1360 Q1365,512 1365,517 V555 Q1365,560 1360,560 H1230" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1230,528 H1252 Q1257,528 1257,533 V603 Q1257,608 1262,608 H1260" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  </g>
+  <text x="10" y="85" class="section">Flexible Syntax Examples</text>
+  <line x1="0" y1="100" x2="1520" y2="100" class="section-line"/>
+  <text x="15" y="124" class="task-id">1.</text>
+  <text x="45" y="124" class="task-label">Completed task (green)</text>
+  <text x="45" y="136" class="assignee">@alice</text>
+  <rect x="630" y="108" width="150" height="24" class="task-bar task-bar-completed"/>
+  <text x="705" y="124" class="bar-text">5d</text>
+  <line x1="0" y1="140" x2="1300" y2="140" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="164" class="task-id">2.</text>
+  <text x="45" y="164" class="task-label">In-progress task (orange)</text>
+  <text x="45" y="176" class="assignee">@Bob, @Lisa</text>
+  <rect x="780" y="148" width="180" height="24" class="task-bar task-bar-overdue"/>
+  <text x="870" y="164" class="bar-text">6d</text>
+  <line x1="0" y1="180" x2="1300" y2="180" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="204" class="task-id">3.</text>
+  <text x="45" y="204" class="task-label">Pending task (blue)</text>
+  <text x="45" y="216" class="assignee">@Carol</text>
+  <rect x="990" y="188" width="150" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1065" y="204" class="bar-text">5d</text>
+  <line x1="0" y1="220" x2="1300" y2="220" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="244" class="task-id">4.</text>
+  <text x="45" y="244" class="task-label">Overdue task (red)</text>
+  <text x="45" y="256" class="assignee">@Dave</text>
+  <rect x="330" y="228" width="180" height="24" class="task-bar task-bar-overdue"/>
+  <text x="420" y="244" class="bar-text">6d</text>
+  <line x1="0" y1="260" x2="1300" y2="260" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="10" y="285" class="section">Date Format Examples</text>
+  <line x1="0" y1="300" x2="1520" y2="300" class="section-line"/>
+  <text x="15" y="324" class="task-id">5.</text>
+  <text x="45" y="324" class="task-label">ISO dates work</text>
+  <text x="45" y="336" class="assignee">@team</text>
+  <rect x="870" y="308" width="180" height="24" class="task-bar task-bar-overdue"/>
+  <text x="960" y="324" class="bar-text">6d</text>
+  <line x1="0" y1="340" x2="1300" y2="340" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="364" class="task-id">6.</text>
+  <text x="45" y="364" class="task-label">US dates work</text>
+  <text x="45" y="376" class="assignee">@team</text>
+  <rect x="870" y="348" width="270" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1005" y="364" class="bar-text">9d</text>
+  <line x1="0" y1="380" x2="1300" y2="380" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="404" class="task-id">7.</text>
+  <text x="45" y="404" class="task-label">European dates</text>
+  <text x="45" y="416" class="assignee">@team</text>
+  <rect x="870" y="388" width="270" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1005" y="404" class="bar-text">9d</text>
+  <line x1="0" y1="420" x2="1300" y2="420" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="10" y="445" class="section">Dependency Chain</text>
+  <line x1="0" y1="460" x2="1520" y2="460" class="section-line"/>
+  <text x="15" y="484" class="task-id">8.</text>
+  <text x="45" y="484" class="task-label">First in chain</text>
+  <text x="45" y="496" class="assignee">@alice</text>
+  <rect x="1050" y="468" width="90" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1095" y="484" class="bar-text">3d</text>
+  <line x1="0" y1="500" x2="1300" y2="500" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="524" class="task-id">9.</text>
+  <text x="45" y="524" class="task-label">Second in chain</text>
+  <text x="45" y="536" class="assignee">@bob</text>
+  <rect x="1140" y="508" width="90" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1185" y="524" class="bar-text">3d</text>
+  <line x1="0" y1="540" x2="1300" y2="540" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="564" class="task-id">10.</text>
+  <text x="45" y="564" class="task-label">Third in chain</text>
+  <text x="45" y="576" class="assignee">@carol</text>
+  <rect x="1230" y="548" width="120" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1290" y="564" class="bar-text">4d</text>
+  <line x1="0" y1="580" x2="1300" y2="580" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="604" class="task-id">11.</text>
+  <text x="45" y="604" class="task-label">Depends on multiple</text>
+  <text x="45" y="616" class="assignee">@dave</text>
+  <rect x="1260" y="588" width="180" height="24" class="task-bar task-bar-overdue"/>
+  <text x="1350" y="604" class="bar-text">6d</text>
+  <line x1="0" y1="620" x2="1300" y2="620" stroke="#E0E0E0" stroke-width="0.5"/>
+</svg>
