@@ -1,10 +1,11 @@
 #!/bin/bash
 # Ganttdown installer script
-# Usage: curl -sSL https://raw.githubusercontent.com/youruser/ganttdown/main/scripts/install.sh | bash
+# Usage: curl -sSL https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash
 
 set -e
 
-REPO="youruser/ganttdown"
+# Must match the GitHub repository (owner/repo) so the script can download from Releases.
+REPO="sev101/ganttdown"
 INSTALL_DIR="/usr/local/bin"
 BINARY_NAME="ganttdown"
 

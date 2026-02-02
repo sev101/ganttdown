@@ -19,37 +19,37 @@ A lightweight CLI tool that generates Gantt charts from GitHub-Flavored Markdown
 
 ```bash
 # One-line installer
-curl -sSL https://raw.githubusercontent.com/youruser/ganttdown/main/scripts/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash
 ```
 
 ### Manual Download
 
-Download the binary for your platform from [GitHub Releases](https://github.com/youruser/ganttdown/releases):
+Download the binary for your platform from [GitHub Releases](https://github.com/sev101/ganttdown/releases):
 
 ```bash
 # macOS (Apple Silicon)
-curl -L https://github.com/youruser/ganttdown/releases/latest/download/ganttdown-darwin-arm64 -o /usr/local/bin/ganttdown
+curl -L https://github.com/sev101/ganttdown/releases/latest/download/ganttdown-darwin-arm64 -o /usr/local/bin/ganttdown
 chmod +x /usr/local/bin/ganttdown
 
 # macOS (Intel)
-curl -L https://github.com/youruser/ganttdown/releases/latest/download/ganttdown-darwin-amd64 -o /usr/local/bin/ganttdown
+curl -L https://github.com/sev101/ganttdown/releases/latest/download/ganttdown-darwin-amd64 -o /usr/local/bin/ganttdown
 chmod +x /usr/local/bin/ganttdown
 
 # Linux
-curl -L https://github.com/youruser/ganttdown/releases/latest/download/ganttdown-linux-amd64 -o /usr/local/bin/ganttdown
+curl -L https://github.com/sev101/ganttdown/releases/latest/download/ganttdown-linux-amd64 -o /usr/local/bin/ganttdown
 chmod +x /usr/local/bin/ganttdown
 ```
 
 ### Go Install (requires Go 1.21+)
 
 ```bash
-go install github.com/youruser/ganttdown/cmd/ganttdown@latest
+go install github.com/sev101/ganttdown/cmd/ganttdown@latest
 ```
 
 ### Build from Source
 
 ```bash
-git clone https://github.com/youruser/ganttdown.git
+git clone https://github.com/sev101/ganttdown.git
 cd ganttdown
 make build
 make install  # installs to /usr/local/bin
@@ -254,6 +254,20 @@ go run ./cmd/ganttdown tasks.md
 # Build for all platforms
 make release
 ```
+
+## Release
+
+Releases are published automatically to [GitHub Releases](https://github.com/sev101/ganttdown/releases) when you push a version tag.
+
+1. Create and push a tag (e.g. `v0.1.0`):
+   ```bash
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+2. The [Release workflow](.github/workflows/release.yml) runs: it builds binaries for darwin (arm64/amd64), linux (arm64/amd64), and windows (amd64), then creates a GitHub Release and uploads the assets.
+3. Optionally edit the release notes in the GitHub Releases UI after the workflow completes.
+
+The install script and manual download instructions use the **latest** release. For a specific version, users can download from the [Releases](https://github.com/sev101/ganttdown/releases) page or use a tag-specific URL (e.g. `.../releases/download/v0.1.0/ganttdown-darwin-arm64`).
 
 ## Roadmap
 
