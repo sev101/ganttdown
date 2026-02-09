@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FiGithub, FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX } from 'react-icons/fi';
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -32,15 +32,6 @@ export default function Navigation() {
             >
               Use cases
             </a>
-            <a 
-              href="https://github.com/sev101/ganttdown" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
-            >
-              <FiGithub className="h-4 w-4" />
-              GitHub
-            </a>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -70,16 +61,6 @@ export default function Navigation() {
                 className="font-mono text-[14px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
               >
                 Use cases
-              </a>
-              <a 
-                href="https://github.com/sev101/ganttdown"
-                target="_blank" 
-                rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
-                className="flex items-center gap-2 font-mono text-[14px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
-              >
-                <FiGithub className="h-4 w-4" />
-                GitHub
               </a>
             </nav>
           </div>
