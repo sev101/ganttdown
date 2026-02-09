@@ -32,16 +32,12 @@ export default function CodeSnippet({
   const lines = displayCode.split('\n');
 
   return (
-    <div className="group relative overflow-hidden rounded-lg border border-base-400 bg-base-900">
-      <div className="relative flex items-center gap-3 border-b border-base-700 p-3 bg-base-800">
-        <div className="flex gap-2">
-          <div className="h-3 w-3 rounded-full bg-red-500"></div>
-          <div className="h-3 w-3 rounded-full bg-yellow-500"></div>
-          <div className="h-3 w-3 rounded-full bg-green-500"></div>
-        </div>
+    <div className="group relative overflow-hidden border border-base-200 bg-base-900">
+      <div className="relative flex items-center justify-between border-b border-base-700 px-3 py-2 bg-base-800">
+        <span className="font-mono text-[12px] uppercase tracking-tight text-base-400">Terminal</span>
         <button
           onClick={handleCopy}
-          className="absolute right-3 top-3 flex items-center gap-2 rounded px-2 py-1 text-xs text-base-300 transition-colors duration-200 hover:bg-base-700 hover:text-base-50"
+          className="flex items-center gap-2 px-2 py-1 text-[12px] font-mono text-base-400 transition-colors duration-200 hover:text-base-50"
           aria-label="Copy code"
         >
           {copied ? (
@@ -58,11 +54,11 @@ export default function CodeSnippet({
         </button>
       </div>
       <div className="overflow-hidden p-3 lg:p-4">
-        <pre className="text-xs lg:text-sm whitespace-pre-wrap break-words w-full" aria-label="code snippet">
+        <pre className="text-[13px] lg:text-[14px] whitespace-pre-wrap break-words w-full font-mono" aria-label="code snippet">
           <code className={`language-${language} text-base-200`}> 
             {showLineNumbers ? (
               <div className="flex">
-                <div className="mr-2 lg:mr-4 select-none text-base-500 flex-shrink-0 text-xs lg:text-sm">
+                <div className="mr-2 lg:mr-4 select-none text-base-500 flex-shrink-0 text-[13px] lg:text-[14px]">
                   {lines.map((_, i) => (
                     <div key={i}>{i + 1}</div>
                   ))}

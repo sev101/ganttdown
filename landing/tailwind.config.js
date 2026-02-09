@@ -8,27 +8,28 @@ module.exports = {
       colors: {
         base: {
           50: '#ffffff',
-          100: '#f8f9fa',
-          200: '#e9ecef',
-          400: '#6c757d',
-          500: '#666666',
-          700: '#343a40',
-          800: '#212529',
-          900: '#000000',
+          100: '#EEEEEE',
+          200: '#CCCCCC',
+          400: '#6A7282',
+          500: '#6A7282',
+          700: '#1a1a1a',
+          800: '#020202',
+          900: '#020202',
         },
         accent: {
-          100: '#ff8547',
-          300: '#ff6b35',
-          500: '#e5522b',
+          100: '#f5a97a',
+          300: '#EF6F2E',
+          500: '#d65a22',
         }
       },
       fontFamily: {
-        mono: ['JetBrains Mono', 'Fira Code', 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', 'monospace'],
+        sans: ['var(--font-geist-sans)', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'SF Mono', 'Monaco', 'Roboto Mono', 'monospace'],
       },
       letterSpacing: {
-        tight: '-0.015rem',
-        tighter: '-0.0175rem',
-        tightest: '-0.02rem',
+        tight: '-0.015em',
+        tighter: '-0.02em',
+        tightest: '-0.03em',
       },
       animation: {
         'slide-pattern': 'slidePattern 2000ms linear infinite',

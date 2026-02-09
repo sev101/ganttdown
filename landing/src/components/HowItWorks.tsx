@@ -1,4 +1,5 @@
 import { FiEdit3, FiTerminal, FiBarChart2 } from 'react-icons/fi';
+import CodeSnippet from './ui/CodeSnippet';
 
 export default function HowItWorks() {
   const steps = [
@@ -22,10 +23,10 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="mx-auto w-full max-w-7xl px-4 lg:px-9 py-20 lg:py-32">
       <div className="flex flex-col items-center text-center mb-16">
-        <h2 className="font-mono text-[28px] leading-[100%] tracking-tightest lg:text-4xl text-base-900 mb-6">
+        <h2 className="font-sans text-[32px] leading-[100%] tracking-tightest lg:text-[48px] text-base-900 mb-6">
           How it works
         </h2>
-        <p className="font-mono text-[16px] leading-[120%] tracking-tightest lg:text-[18px] text-base-400 max-w-2xl">
+        <p className="font-sans text-[14px] leading-[150%] tracking-tight lg:text-[16px] text-base-400 max-w-2xl">
           Transform your project planning into visual timelines in three simple steps
         </p>
       </div>
@@ -36,23 +37,23 @@ export default function HowItWorks() {
           return (
             <div 
               key={index}
-              className="group relative flex flex-col items-center text-center p-8 rounded-lg border border-base-200 bg-base-50 hover:border-accent-300 transition-all duration-300"
+              className="group flex flex-col items-center text-center p-8 pt-6 border border-base-200 bg-base-50 hover:border-accent-300 transition-all duration-300"
             >
-              {/* Step number */}
-              <div className="absolute -top-4 flex h-8 w-8 items-center justify-center rounded-full bg-accent-300 text-base-50 font-mono text-[12px] font-bold">
+              {/* Step number - inside the card */}
+              <div className="mb-4 flex h-7 w-7 items-center justify-center bg-accent-300 text-base-50 font-mono text-[12px] font-bold">
                 {index + 1}
               </div>
 
               {/* Icon */}
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-accent-100 text-accent-300 group-hover:bg-accent-300 group-hover:text-base-50 transition-all duration-300">
-                <Icon className="h-8 w-8" />
+              <div className="mb-6 flex h-14 w-14 items-center justify-center bg-base-100 text-accent-300 group-hover:bg-accent-300 group-hover:text-base-50 transition-all duration-300">
+                <Icon className="h-7 w-7" />
               </div>
 
               {/* Content */}
-              <h3 className="font-mono text-[18px] leading-[100%] tracking-tightest text-base-900 mb-4">
+              <h3 className="font-sans text-[18px] leading-[120%] tracking-tighter text-base-900 mb-4">
                 {step.title}
               </h3>
-              <p className="font-mono text-[14px] leading-[120%] tracking-tightest text-base-400">
+              <p className="font-sans text-[14px] leading-[160%] tracking-tight text-base-400">
                 {step.description}
               </p>
             </div>
@@ -61,14 +62,12 @@ export default function HowItWorks() {
       </div>
 
       {/* Call to action */}
-      <div className="mt-20 flex flex-col items-center text-center">
+      <div className="mt-24 flex flex-col items-center text-center">
+        <p className="font-mono text-[13px] leading-[100%] tracking-tight text-base-400 mb-8 uppercase">
+          Ready to get started?
+        </p>
         <div className="inline-block">
-          <p className="font-mono text-[14px] leading-[100%] tracking-tight text-base-400 mb-6">
-            Ready to get started?
-          </p>
-          <pre className="bg-base-900 text-base-200 rounded-lg px-6 py-4 font-mono text-[14px]">
-            <code>ganttdown tasks.md &gt; chart.svg</code>
-          </pre>
+          <CodeSnippet code="ganttdown tasks.md > chart.svg" />
         </div>
       </div>
     </section>

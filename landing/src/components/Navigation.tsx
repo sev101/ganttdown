@@ -13,7 +13,7 @@ export default function Navigation() {
           {/* Logo */}
           <a 
             href="/" 
-            className="font-mono text-[20px] leading-[100%] tracking-tightest text-base-900 hover:text-accent-300 transition-colors duration-200"
+            className="font-sans text-[20px] font-medium leading-[100%] tracking-tightest text-base-900 hover:text-accent-300 transition-colors duration-200"
           >
             Ganttdown
           </a>
@@ -22,21 +22,21 @@ export default function Navigation() {
           <nav className="hidden md:flex items-center gap-8">
             <a 
               href="#how-it-works" 
-              className="font-mono text-[12px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
+              className="font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
             >
               How it works
             </a>
             <a 
               href="#examples" 
-              className="font-mono text-[12px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
+              className="font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
             >
-              Examples
+              Use cases
             </a>
             <a 
               href="https://github.com/sev101/ganttdown" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center gap-2 font-mono text-[12px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
+              className="flex items-center gap-2 font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
             >
               <FiGithub className="h-4 w-4" />
               GitHub
@@ -69,7 +69,7 @@ export default function Navigation() {
                 onClick={() => setIsMenuOpen(false)}
                 className="font-mono text-[14px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
               >
-                Examples
+                Use cases
               </a>
               <a 
                 href="https://github.com/sev101/ganttdown"
