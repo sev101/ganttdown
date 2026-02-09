@@ -101,11 +101,11 @@ export default function LiveDemo() {
             </h3>
           </div>
           
-          <div className="border border-base-200 bg-base-50 h-[600px] overflow-auto flex items-center justify-center">
+          <div className="border border-base-200 bg-base-50 h-[600px] overflow-auto">
             <img
               src={currentExample.svgFile}
               alt={`Generated Gantt chart for ${currentExample.title}`}
-              className="w-full h-full object-contain p-4"
+              className="w-full p-4"
             />
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function LiveDemo() {
           Generated with:
         </p>
         <div className="inline-block">
-          <CodeSnippet code={`ganttdown ${currentExample.id}.md > ${currentExample.id}.svg`} />
+          <CodeSnippet code={`ganttdown ${currentExample.id}.md > ${currentExample.id}.svg`} showCopy={false} />
         </div>
       </div>
     </section>

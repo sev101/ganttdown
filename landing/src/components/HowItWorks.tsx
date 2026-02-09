@@ -40,8 +40,8 @@ export default function HowItWorks() {
               className="group flex flex-col items-center text-center p-8 pt-6 border border-base-200 bg-base-50 hover:border-accent-300 transition-all duration-300"
             >
               {/* Step number - inside the card */}
-              <div className="mb-4 flex h-7 w-7 items-center justify-center bg-accent-300 text-base-50 font-mono text-[12px] font-bold">
-                {index + 1}
+              <div className="mb-4 flex h-8 w-8 items-center justify-center bg-accent-300 text-base-50 font-mono text-[12px] font-bold">
+                {String(index + 1).padStart(2, '0')}
               </div>
 
               {/* Icon */}
@@ -67,7 +67,7 @@ export default function HowItWorks() {
           Ready to get started?
         </p>
         <div className="inline-block">
-          <CodeSnippet code="ganttdown tasks.md > chart.svg" />
+          <CodeSnippet code="ganttdown tasks.md > chart.svg" showCopy={false} />
         </div>
       </div>
     </section>

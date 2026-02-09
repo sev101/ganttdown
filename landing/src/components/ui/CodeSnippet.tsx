@@ -8,13 +8,15 @@ interface CodeSnippetProps {
   language?: string;
   showLineNumbers?: boolean;
   maxLines?: number;
+  showCopy?: boolean;
 }
 
 export default function CodeSnippet({ 
   code, 
   language = 'bash', 
   showLineNumbers = false,
-  maxLines 
+  maxLines,
+  showCopy = true
 }: CodeSnippetProps) {
   const [copied, setCopied] = useState(false);
 
@@ -35,23 +37,25 @@ export default function CodeSnippet({
     <div className="group relative overflow-hidden border border-base-200 bg-base-900">
       <div className="relative flex items-center justify-between border-b border-base-700 px-3 py-2 bg-base-800">
         <span className="font-mono text-[12px] uppercase tracking-tight text-base-400">Terminal</span>
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-2 px-2 py-1 text-[12px] font-mono text-base-400 transition-colors duration-200 hover:text-base-50"
-          aria-label="Copy code"
-        >
-          {copied ? (
-            <>
-              <FiCheck className="h-3 w-3" />
-              Copied!
-            </>
-          ) : (
-            <>
-              <FiCopy className="h-3 w-3" />
-              Copy
-            </>
-          )}
-        </button>
+        {showCopy && (
+          <button
+            onClick={handleCopy}
+            className="flex items-center gap-2 px-2 py-1 text-[12px] font-mono text-base-400 transition-colors duration-200 hover:text-base-50"
+            aria-label="Copy code"
+          >
+            {copied ? (
+              <>
+                <FiCheck className="h-3 w-3" />
+                Copied!
+              </>
+            ) : (
+              <>
+                <FiCopy className="h-3 w-3" />
+                Copy
+              </>
+            )}
+          </button>
+        )}
       </div>
       <div className="overflow-hidden p-3 lg:p-4">
         <pre className="text-[13px] lg:text-[14px] whitespace-pre-wrap break-words w-full font-mono" aria-label="code snippet">
