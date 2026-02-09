@@ -1,8 +1,27 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import Button from './ui/Button';
 import CodeSnippet from './ui/CodeSnippet';
 
+const ROTATING_PHRASES = [
+  'for developers',
+  'for teams',
+  'for CI pipelines',
+  'for project managers',
+  'for product managers',
+];
+
 export default function Hero() {
+  const [phraseIndex, setPhraseIndex] = useState(0);
   const installCommand = "curl -sSL \n  https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash";
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % ROTATING_PHRASES.length);
+    }, 1500);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="relative mx-auto w-full bg-transparent px-4 first:mt-4 lg:mt-12 lg:px-9 lg:min-h-[420px]">
@@ -13,7 +32,9 @@ export default function Hero() {
             <div className="flex flex-col gap-y-6 lg:gap-y-8">
               <div className="inline-flex items-center gap-3 pt-4">
                 <div className="size-2 transform-gpu rounded-full border border-accent-300 bg-accent-300"></div>
-                <p className="whitespace-nowrap font-mono text-[13px] leading-[100%] tracking-tight uppercase text-accent-300">Open Source</p>
+                <p className="whitespace-nowrap font-mono text-[13px] leading-[100%] tracking-tight uppercase text-accent-300">
+                  {ROTATING_PHRASES[phraseIndex]}
+                </p>
               </div>
 
               <h1 className="font-sans font-normal text-[48px] leading-[100%] tracking-tightest lg:text-[72px] text-base-900">
