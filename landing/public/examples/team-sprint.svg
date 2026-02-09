@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="320" viewBox="0 0 770 320">
+  <defs>
+    <style type="text/css">
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 600; fill: #333333; }
+      .section { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #666666; }
+      .task-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #333333; }
+      .task-id { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #4A90D9; font-weight: 600; }
+      .assignee { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #888888; }
+      .timeline-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #333333; text-anchor: middle; }
+      .grid-line { stroke: #E0E0E0; stroke-width: 1; }
+      .section-line { stroke: #E0E0E0; stroke-width: 2; }
+      .task-bar { rx: 4; ry: 4; }
+      .task-bar-pending { fill: #4A90D9; }
+      .task-bar-in-progress { fill: #F5A623; }
+      .task-bar-completed { fill: #7CB342; }
+      .task-bar-overdue { fill: #D0021B; }
+      .bar-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: white; text-anchor: middle; font-weight: 500; }
+      .today-line { stroke: #FF6B6B; stroke-width: 2; stroke-dasharray: 6,4; }
+      .today-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; fill: #FF6B6B; text-anchor: middle; font-weight: 500; }
+      .dependency-line { stroke: #9E9E9E; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#9E9E9E"/>
+    </marker>
+    <marker id="arrow-9E9E9E" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#9E9E9E"/>
+    </marker>
+    <marker id="arrow-6B7280" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrow-78909C" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#78909C"/>
+    </marker>
+    <marker id="arrow-8D6E63" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="#8D6E63"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="150" y="25" class="title">Team Sprint</text>
+  <rect x="300" y="35" width="450" height="25" fill="#F5F5F5"/>
+  <text x="330" y="52" class="timeline-label">Feb 1</text>
+  <text x="390" y="52" class="timeline-label">Feb 3</text>
+  <text x="600" y="52" class="timeline-label">Feb 10</text>
+  <line x1="390" y1="60" x2="390" y2="300" class="grid-line"/>
+  <line x1="600" y1="60" x2="600" y2="300" class="grid-line"/>
+  <g class="dependencies">
+    <path d="M420,120 H580 Q585,120 585,125 V155 Q585,160 580,160 H390" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M570,160 H700 Q705,160 705,165 V267 Q705,272 700,272 H540" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <path d="M540,240 H712 Q717,240 717,245 V283 Q717,288 712,288 H540" stroke="#9E9E9E" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+  </g>
+  <text x="10" y="85" class="section">Backend</text>
+  <line x1="0" y1="100" x2="770" y2="100" class="section-line"/>
+  <text x="15" y="124" class="task-id">1.</text>
+  <text x="45" y="124" class="task-label">Database setup</text>
+  <text x="45" y="136" class="assignee">@dev1</text>
+  <rect x="330" y="108" width="90" height="24" class="task-bar task-bar-completed"/>
+  <text x="375" y="124" class="bar-text">3d</text>
+  <line x1="0" y1="140" x2="1300" y2="140" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="164" class="task-id">2.</text>
+  <text x="45" y="164" class="task-label">API endpoints</text>
+  <text x="45" y="176" class="assignee">@dev2</text>
+  <rect x="390" y="148" width="180" height="24" class="task-bar task-bar-overdue"/>
+  <text x="480" y="164" class="bar-text">6d</text>
+  <line x1="0" y1="180" x2="1300" y2="180" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="10" y="205" class="section">Frontend</text>
+  <line x1="0" y1="220" x2="770" y2="220" class="section-line"/>
+  <text x="15" y="244" class="task-id">3.</text>
+  <text x="45" y="244" class="task-label">UI components</text>
+  <text x="45" y="256" class="assignee">@dev3</text>
+  <rect x="360" y="228" width="180" height="24" class="task-bar task-bar-overdue"/>
+  <text x="450" y="244" class="bar-text">6d</text>
+  <line x1="0" y1="260" x2="1300" y2="260" stroke="#E0E0E0" stroke-width="0.5"/>
+  <text x="15" y="284" class="task-id">4.</text>
+  <text x="45" y="284" class="task-label">Integration</text>
+  <text x="45" y="296" class="assignee">@dev3, @dev2</text>
+  <rect x="540" y="268" width="150" height="24" class="task-bar task-bar-overdue"/>
+  <text x="615" y="284" class="bar-text">5d</text>
+  <line x1="0" y1="300" x2="1300" y2="300" stroke="#E0E0E0" stroke-width="0.5"/>
+</svg>

@@ -28,6 +28,20 @@ export default function LiveDemo() {
       description: 'Agile sprint with parallel development tracks',
       markdownFile: '/examples/team-sprint.md',
       svgFile: '/examples/team-sprint.svg'
+    },
+    {
+      id: 'product-launch',
+      title: 'Product Launch',
+      description: 'Cross-functional release with design, engineering, QA, and rollout phases',
+      markdownFile: '/examples/product-launch.md',
+      svgFile: '/examples/product-launch.svg'
+    },
+    {
+      id: 'api-migration',
+      title: 'API Migration',
+      description: 'Backend migration from REST v1 to v2 with versioning, SDK updates, and sunset plan',
+      markdownFile: '/examples/api-migration.md',
+      svgFile: '/examples/api-migration.svg'
     }
   ];
 
@@ -46,12 +60,12 @@ export default function LiveDemo() {
 
       {/* Example Selector - Tab style with bottom border indicator */}
       <div className="flex justify-center mb-12">
-        <div className="inline-flex gap-0 border-b border-base-200">
+        <div className="inline-flex gap-0 border-b border-base-200 max-w-full overflow-x-auto overflow-y-hidden whitespace-nowrap">
           {examples.map((example) => (
             <button
               key={example.id}
               onClick={() => setSelectedExample(example.id)}
-              className={`px-6 py-3 font-mono text-[13px] leading-[100%] tracking-tight uppercase transition-all duration-200 border-b-2 -mb-px ${
+              className={`px-3 sm:px-6 py-3 font-mono text-[13px] leading-[100%] tracking-tight uppercase transition-all duration-200 border-b-2 -mb-px shrink-0 ${
                 selectedExample === example.id
                   ? 'border-accent-300 text-accent-300 font-medium'
                   : 'border-transparent text-base-400 hover:text-base-900'
@@ -101,11 +115,11 @@ export default function LiveDemo() {
             </h3>
           </div>
           
-          <div className="border border-base-200 bg-base-50 h-[600px] overflow-auto">
+          <div className="border border-base-200 bg-base-50 h-[600px] overflow-x-auto overflow-y-hidden">
             <img
               src={currentExample.svgFile}
               alt={`Generated Gantt chart for ${currentExample.title}`}
-              className="w-full p-4"
+              className="h-full max-w-none p-4"
             />
           </div>
         </div>
