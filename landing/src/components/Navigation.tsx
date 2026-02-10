@@ -36,7 +36,7 @@ export default function Navigation() {
               href="#examples" 
               className="font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
             >
-              Use cases
+              Workflows
             </a>
           </nav>
 
@@ -73,7 +73,7 @@ export default function Navigation() {
                 onClick={() => setIsMenuOpen(false)}
                 className="font-mono text-[14px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
               >
-                Use cases
+                Workflows
               </a>
             </nav>
           </div>
