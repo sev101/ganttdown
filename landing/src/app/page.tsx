@@ -4,6 +4,7 @@ import WhyGanttdown from '@/components/WhyGanttdown';
 import FeatureDeepDive from '@/components/FeatureDeepDive';
 import HowItWorks from '@/components/HowItWorks';
 import LiveDemo from '@/components/LiveDemo';
+import ComparisonTable from '@/components/ComparisonTable';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
         <HowItWorks />
         <FeatureDeepDive />
         <LiveDemo />
+        <ComparisonTable />
       </main>
       <Footer />
     </div>
