@@ -5,6 +5,7 @@ import FeatureDeepDive from '@/components/FeatureDeepDive';
 import HowItWorks from '@/components/HowItWorks';
 import LiveDemo from '@/components/LiveDemo';
 import ComparisonTable from '@/components/ComparisonTable';
+import BottomHeadline from '@/components/BottomHeadline';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <FeatureDeepDive />
         <LiveDemo />
         <ComparisonTable />
+        <BottomHeadline />
       </main>
       <Footer />
     </div>
