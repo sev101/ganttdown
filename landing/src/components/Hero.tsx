@@ -12,9 +12,19 @@ const ROTATING_PHRASES = [
   'for product managers',
 ];
 
+const INSTALL_TABS = [
+  { label: 'macOS / Linux', value: 'unix' },
+  { label: 'Windows', value: 'windows' },
+];
+
+const INSTALL_COMMANDS: Record<string, string> = {
+  unix: "curl -sSL \n  https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash",
+  windows: "powershell -c \"irm \n  https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.ps1 | iex\"",
+};
+
 export default function Hero() {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const installCommand = "curl -sSL \n  https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash";
+  const [activeTab, setActiveTab] = useState('unix');
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -63,7 +73,12 @@ export default function Hero() {
             <div className="w-full max-w-md lg:max-w-lg">
               <div className="flex flex-col gap-y-2">
                 <p className="font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400">One-line install:</p>
-                <CodeSnippet code={installCommand} />
+                <CodeSnippet
+                  code={INSTALL_COMMANDS[activeTab]}
+                  tabs={INSTALL_TABS}
+                  activeTab={activeTab}
+                  onTabChange={setActiveTab}
+                />
               </div>
             </div>
           </div>

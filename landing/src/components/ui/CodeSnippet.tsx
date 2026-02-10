@@ -3,12 +3,20 @@
 import { useState } from 'react';
 import { FiCopy, FiCheck } from 'react-icons/fi';
 
+interface Tab {
+  label: string;
+  value: string;
+}
+
 interface CodeSnippetProps {
   code: string;
   language?: string;
   showLineNumbers?: boolean;
   maxLines?: number;
   showCopy?: boolean;
+  tabs?: Tab[];
+  activeTab?: string;
+  onTabChange?: (value: string) => void;
 }
 
 export default function CodeSnippet({ 
@@ -16,7 +24,10 @@ export default function CodeSnippet({
   language = 'bash', 
   showLineNumbers = false,
   maxLines,
-  showCopy = true
+  showCopy = true,
+  tabs,
+  activeTab,
+  onTabChange,
 }: CodeSnippetProps) {
   const [copied, setCopied] = useState(false);
 
@@ -36,7 +47,25 @@ export default function CodeSnippet({
   return (
     <div className="group relative overflow-hidden border border-base-200 bg-base-900">
       <div className="relative flex items-center justify-between border-b border-base-700 px-3 py-2 bg-base-800">
-        <span className="font-mono text-[12px] uppercase tracking-tight text-base-400">Terminal</span>
+        {tabs && tabs.length > 0 ? (
+          <div className="flex items-center gap-1">
+            {tabs.map((tab) => (
+              <button
+                key={tab.value}
+                onClick={() => onTabChange?.(tab.value)}
+                className={`font-mono text-[12px] uppercase tracking-tight px-2.5 py-1 transition-colors duration-150 ${
+                  activeTab === tab.value
+                    ? 'text-base-50 border border-base-500'
+                    : 'text-base-400 border border-transparent hover:text-base-200'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <span className="font-mono text-[12px] uppercase tracking-tight text-base-400">Terminal</span>
+        )}
         {showCopy && (
           <button
             onClick={handleCopy}
