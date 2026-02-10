@@ -27,6 +27,12 @@ export default function Navigation() {
               How it works
             </a>
             <a 
+              href="#features" 
+              className="font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
+            >
+              Features
+            </a>
+            <a 
               href="#examples" 
               className="font-mono text-[13px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
             >
@@ -54,6 +60,13 @@ export default function Navigation() {
                 className="font-mono text-[14px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
               >
                 How it works
+              </a>
+              <a 
+                href="#features"
+                onClick={() => setIsMenuOpen(false)}
+                className="font-mono text-[14px] leading-[100%] tracking-tight uppercase text-base-400 hover:text-accent-300 transition-colors duration-200"
+              >
+                Features
               </a>
               <a 
                 href="#examples"

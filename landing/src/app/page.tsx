@@ -1,6 +1,7 @@
 import Navigation from '@/components/Navigation';
 import Hero from '@/components/Hero';
 import WhyGanttdown from '@/components/WhyGanttdown';
+import FeatureDeepDive from '@/components/FeatureDeepDive';
 import HowItWorks from '@/components/HowItWorks';
 import LiveDemo from '@/components/LiveDemo';
 import Footer from '@/components/Footer';
@@ -13,6 +14,7 @@ export default function Home() {
         <Hero />
         <WhyGanttdown />
         <HowItWorks />
+        <FeatureDeepDive />
         <LiveDemo />
       </main>
       <Footer />
