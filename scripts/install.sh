@@ -1,6 +1,7 @@
 #!/bin/bash
 # Ganttdown installer script
-# Usage: curl -sSL https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash
+# Usage: curl -sSL \
+#   https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash
 
 set -e
 

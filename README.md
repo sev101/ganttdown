@@ -1,17 +1,21 @@
 # Ganttdown
 
-A lightweight CLI tool that generates Gantt charts from GitHub-Flavored Markdown task lists.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?logo=go&logoColor=white)](https://go.dev)
+
+A lightweight, open-source CLI tool that generates Gantt charts from GitHub-Flavored Markdown task lists. No GUI, no SaaS, no dependencies — just Markdown in, SVG out.
 
 ## Features
 
-- **Markdown-native**: Uses familiar GFM task list syntax
+- **Markdown-native**: Uses familiar GFM task list syntax — no proprietary formats
 - **Fast**: Sub-second execution for typical task lists
-- **Lightweight**: Single binary, no heavy dependencies
-- **CLI-first**: Pipes, redirects, and scriptable for automation
+- **Lightweight**: Single binary, zero runtime dependencies
+- **CLI-first**: Pipes, redirects, and scriptable for CI/CD automation
 - **Flexible parsing**: Multiple date formats, assignee syntaxes, and field identifiers
 - **Visual status**: Color-coded tasks (pending, in-progress, completed, overdue)
 - **Dependency visualization**: Arrows showing task relationships
 - **Today marker**: Vertical line highlighting the current date
+- **Open source**: MIT licensed, free forever for the core CLI
 
 ## Installation
 
@@ -19,7 +23,8 @@ A lightweight CLI tool that generates Gantt charts from GitHub-Flavored Markdown
 
 ```bash
 # One-line installer
-curl -sSL https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash
+curl -sSL \
+  https://raw.githubusercontent.com/sev101/ganttdown/main/scripts/install.sh | bash
 ```
 
 ### Manual Download
@@ -271,7 +276,10 @@ The install script and manual download instructions use the **latest** release. 
 
 ## Roadmap
 
-### Phase 2 (Production Ready)
+Ganttdown follows an **open-core** model: the core CLI is free and open source (MIT). Premium features will be available under a separate license in the future.
+
+### Community (free, open source)
+
 - ~~Dependency arrows~~ ✓
 - ~~Today marker~~ ✓
 - ~~Multiple date formats~~ ✓
@@ -279,19 +287,27 @@ The install script and manual download instructions use the **latest** release. 
 - ~~Color coding (overdue, in-progress)~~ ✓
 - Test suite
 - Better error messages
-
-### Phase 3 (Power User)
 - Milestones
 - Task progress indicators
-- Watch mode
-- Multiple output formats (PNG, HTML, PDF)
 
-### Phase 4 (Enterprise)
-- JSON/YAML input
-- Git integration
-- CI/CD examples
-- Theming system
+### Pro (coming soon)
+
+Premium features for power users and teams — details and pricing TBA.
+
+- Watch mode (auto-regenerate on file changes)
+- Additional output formats (PNG, PDF, HTML)
+- Custom theming and styling
+- JSON/YAML input support
+- CI/CD pipeline integration examples
+
+Interested in Ganttdown Pro? [Star this repo](https://github.com/sev101/ganttdown) to stay updated, or [open a discussion](https://github.com/sev101/ganttdown/discussions) to share what features matter most to you.
+
+## Contributing
+
+Contributions are welcome! Whether it's bug reports, feature requests, or pull requests — all help is appreciated.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to get started.
 
 ## License
 
-MIT
+This project is licensed under the [MIT License](LICENSE) — free for personal and commercial use.
