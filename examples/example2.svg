@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3330" height="1704" viewBox="0 0 3330 1704">
+  <defs>
+    <filter id="barShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.12"/>
+    </filter>
+    <style type="text/css">
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 22px; font-weight: 600; fill: #333333; }
+      .section { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: #666666; }
+      .task-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; fill: #333333; }
+      .task-id { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #6B7280; font-weight: 600; }
+      .assignee { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #6B7280; }
+      .timeline-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #333333; text-anchor: middle; }
+      .grid-line { stroke: rgba(0,0,0,0.05); stroke-width: 1; }
+      .grid-line-month { stroke: rgba(0,0,0,0.10); stroke-width: 1; }
+      .section-line { stroke: #E0E0E0; stroke-width: 2; }
+      .task-bar { rx: 6; ry: 6; filter: url(#barShadow); }
+      .task-bar-pending { fill: #3B82F6; }
+      .task-bar-in-progress { fill: #F59E0B; }
+      .task-bar-completed { fill: #10B981; }
+      .task-bar-overdue { fill: #EF4444; }
+      .bar-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: white; text-anchor: middle; font-weight: 500; }
+      .today-line { stroke: #FF6B6B; stroke-width: 2; stroke-dasharray: 6,4; }
+      .today-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; fill: #FF6B6B; text-anchor: middle; font-weight: 500; }
+      .dependency-line { stroke: rgba(0,0,0,0.22); stroke-width: 1; fill: none; }
+    </style>
+  </defs>
+  <defs>
+    <marker id="arrow" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="rgba(0,0,0,0.22)" opacity="0.7"/>
+    </marker>
+    <marker id="arrow-9E9E9E" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="#9E9E9E" opacity="0.7"/>
+    </marker>
+    <marker id="arrow-6B7280" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="#6B7280" opacity="0.7"/>
+    </marker>
+    <marker id="arrow-78909C" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="#78909C" opacity="0.7"/>
+    </marker>
+    <marker id="arrow-8D6E63" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="#8D6E63" opacity="0.7"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="150" y="25" class="title">International Developer Conference 2026</text>
+  <rect x="300" y="35" width="2970" height="25" fill="#F5F5F5"/>
+  <text x="330" y="52" class="timeline-label">Jan 5</text>
+  <text x="540" y="52" class="timeline-label">Jan 12</text>
+  <text x="750" y="52" class="timeline-label">Jan 19</text>
+  <text x="960" y="52" class="timeline-label">Jan 26</text>
+  <text x="1140" y="52" class="timeline-label">Feb 1</text>
+  <text x="1170" y="52" class="timeline-label">Feb 2</text>
+  <text x="1380" y="52" class="timeline-label">Feb 9</text>
+  <text x="1590" y="52" class="timeline-label">Feb 16</text>
+  <text x="1800" y="52" class="timeline-label">Feb 23</text>
+  <text x="1980" y="52" class="timeline-label">Mar 1</text>
+  <text x="2010" y="52" class="timeline-label">Mar 2</text>
+  <text x="2220" y="52" class="timeline-label">Mar 9</text>
+  <text x="2430" y="52" class="timeline-label">Mar 16</text>
+  <text x="2640" y="52" class="timeline-label">Mar 23</text>
+  <text x="2850" y="52" class="timeline-label">Mar 30</text>
+  <text x="2910" y="52" class="timeline-label">Apr 1</text>
+  <text x="3060" y="52" class="timeline-label">Apr 6</text>
+  <line x1="330" y1="60" x2="330" y2="1684" class="grid-line"/>
+  <line x1="750" y1="60" x2="750" y2="1684" class="grid-line"/>
+  <line x1="1140" y1="60" x2="1140" y2="1684" class="grid-line-month"/>
+  <line x1="1170" y1="60" x2="1170" y2="1684" class="grid-line"/>
+  <line x1="1590" y1="60" x2="1590" y2="1684" class="grid-line"/>
+  <line x1="1980" y1="60" x2="1980" y2="1684" class="grid-line-month"/>
+  <line x1="2010" y1="60" x2="2010" y2="1684" class="grid-line"/>
+  <line x1="2430" y1="60" x2="2430" y2="1684" class="grid-line"/>
+  <line x1="2850" y1="60" x2="2850" y2="1684" class="grid-line"/>
+  <line x1="2910" y1="60" x2="2910" y2="1684" class="grid-line-month"/>
+  <rect x="1437" width="6" y="60" height="1624" fill="rgba(255,107,107,0.08)"/>
+  <line x1="1440" y1="55" x2="1440" y2="1684" class="today-line"/>
+  <text x="1440" y="50" class="today-label">Today</text>
+  <g class="dependencies">
+    <path d="M1530,368 H2002 Q2007,368 2007,373 V1431 Q2007,1432 2006,1432 H2005" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M780,190 H1982 Q1987,190 1987,195 V1259 Q1987,1264 1992,1264 H2005" stroke="#6B7280" stroke-width="1" fill="none" marker-end="url(#arrow-6B7280)"/>
+    <path d="M780,199 H1177 Q1182,199 1182,204 V1147 Q1182,1152 1187,1152 H1585" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M2160,648 H2612 Q2617,648 2617,653 V1473 Q2617,1478 2622,1478 H2635" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M480,134 H484 Q488,134 488,138 V811 Q488,816 493,816 H535" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M1740,984 H2522 Q2527,984 2527,989 V1529 Q2527,1534 2532,1534 H2545" stroke="#78909C" stroke-width="1" fill="none" marker-end="url(#arrow-78909C)"/>
+    <path d="M2580,1040 H2552 Q2547,1040 2547,1045 V1552 Q2547,1553 2546,1553 H2545" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M810,470 H814 Q818,470 818,474 V913 Q818,918 823,918 H1195" stroke="#6B7280" stroke-width="1" fill="none" marker-end="url(#arrow-6B7280)"/>
+    <path d="M990,806 H1003 Q1008,806 1008,811 V1203 Q1008,1208 1013,1208 H1375" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M1230,256 H1690 Q1695,256 1695,261 V689 Q1695,694 1700,694 H2005" stroke="#78909C" stroke-width="1" fill="none" marker-end="url(#arrow-78909C)"/>
+    <path d="M2370,704 H2212 Q2207,704 2207,709 V1026 Q2207,1030 2211,1030 H2215" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M2730,1320 H2642 Q2637,1320 2637,1325 V1496 Q2637,1497 2636,1497 H2635" stroke="#6B7280" stroke-width="1" fill="none" marker-end="url(#arrow-6B7280)"/>
+    <path d="M990,812 H772 Q767,812 767,817 V980 Q767,984 771,984 H775" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M2880,1488 H2832 Q2827,1488 2827,1493 V1585 Q2827,1590 2832,1590 H2845" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M3090,1600 H3052 Q3047,1600 3047,1605 V1652 Q3047,1656 3051,1656 H3055" stroke="rgba(0,0,0,0.22)" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M2880,1544 H2852 Q2847,1544 2847,1549 V1608 Q2847,1609 2846,1609 H2845" stroke="#6B7280" stroke-width="1" fill="none" marker-end="url(#arrow-6B7280)"/>
+    <path d="M990,824 H982 Q977,824 977,829 V868 Q977,872 981,872 H985" stroke="rgba(0,0,0,0.22)" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M810,489 H742 Q737,489 737,494 V532 Q737,536 741,536 H745" stroke="rgba(0,0,0,0.22)" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M2040,1152 H2383 Q2388,1152 2388,1157 V1305 Q2388,1310 2393,1310 H2425" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M1560,872 H2168 Q2173,872 2173,877 V1044 Q2173,1049 2178,1049 H2215" stroke="#8D6E63" stroke-width="1" fill="none" marker-end="url(#arrow-8D6E63)"/>
+    <path d="M990,818 H989 Q988,818 988,819 V932 Q988,937 993,937 H1195" stroke="#78909C" stroke-width="1" fill="none" marker-end="url(#arrow-78909C)"/>
+    <path d="M780,208 H1152 Q1157,208 1157,213 V364 Q1157,368 1161,368 H1165" stroke="rgba(0,0,0,0.22)" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M2370,1264 H2392 Q2397,1264 2397,1269 V1324 Q2397,1329 2402,1329 H2425" stroke="#6B7280" stroke-width="1" fill="none" marker-end="url(#arrow-6B7280)"/>
+    <path d="M1680,582 H1759 Q1764,582 1764,587 V708 Q1764,713 1769,713 H2005" stroke="#8D6E63" stroke-width="1" fill="none" marker-end="url(#arrow-8D6E63)"/>
+    <path d="M480,140 H531 Q536,140 536,145 V307 Q536,312 541,312 H625" stroke="#6B7280" stroke-width="1" fill="none" marker-end="url(#arrow-6B7280)"/>
+    <path d="M1680,601 H1732 Q1737,601 1737,606 V643 Q1737,648 1742,648 H1795" stroke="#9E9E9E" stroke-width="1" fill="none" marker-end="url(#arrow-9E9E9E)"/>
+    <path d="M1320,536 H1342 Q1347,536 1347,541 V587 Q1347,592 1352,592 H1375" stroke="rgba(0,0,0,0.22)" stroke-width="1" fill="none" marker-end="url(#arrow)"/>
+    <path d="M480,146 H508 Q513,146 513,151 V251 Q513,256 518,256 H775" stroke="#78909C" stroke-width="1" fill="none" marker-end="url(#arrow-78909C)"/>
+    <path d="M480,152 H502 Q507,152 507,157 V195 Q507,200 512,200 H535" stroke="#8D6E63" stroke-width="1" fill="none" marker-end="url(#arrow-8D6E63)"/>
+  </g>
+  <text x="10" y="93" class="section">Venue &amp; Logistics</text>
+  <line x1="0" y1="116" x2="3330" y2="116" class="section-line"/>
+  <text x="15" y="148" class="task-id">1.</text>
+  <text x="45" y="148" class="task-label">Sign venue contract and deposit</text>
+  <text x="45" y="160" class="assignee">@maria</text>
+  <rect x="330" y="128" width="150" height="32" class="task-bar task-bar-completed"/>
+  <text x="405" y="148" class="bar-text">5d</text>
+  <text x="15" y="204" class="task-id">2.</text>
+  <text x="45" y="204" class="task-label">Book AV equipment and staging</text>
+  <text x="45" y="216" class="assignee">@maria</text>
+  <rect x="540" y="184" width="240" height="32" class="task-bar task-bar-completed"/>
+  <text x="660" y="204" class="bar-text">8d</text>
+  <text x="15" y="260" class="task-id">3.</text>
+  <text x="45" y="260" class="task-label">Arrange catering and dietary options</text>
+  <text x="45" y="272" class="assignee">@jan</text>
+  <rect x="780" y="240" width="450" height="32" class="task-bar task-bar-overdue"/>
+  <text x="1005" y="260" class="bar-text">15d</text>
+  <text x="15" y="316" class="task-id">4.</text>
+  <text x="45" y="316" class="task-label">Coordinate hotel block for speakers</text>
+  <text x="45" y="328" class="assignee">@jan</text>
+  <rect x="630" y="296" width="420" height="32" class="task-bar task-bar-overdue"/>
+  <text x="840" y="316" class="bar-text">14d</text>
+  <text x="15" y="372" class="task-id">5.</text>
+  <text x="45" y="372" class="task-label">Confirm signage and wayfinding design</text>
+  <text x="45" y="384" class="assignee">@maria</text>
+  <rect x="1170" y="352" width="360" height="32" class="task-bar task-bar-in-progress"/>
+  <text x="1350" y="372" class="bar-text">12d</text>
+  <text x="10" y="429" class="section">Speakers &amp; Content</text>
+  <line x1="0" y1="452" x2="3330" y2="452" class="section-line"/>
+  <text x="15" y="484" class="task-id">6.</text>
+  <text x="45" y="484" class="task-label">Finalise keynote speakers and contracts</text>
+  <text x="45" y="496" class="assignee">@alex</text>
+  <rect x="420" y="464" width="390" height="32" class="task-bar task-bar-completed"/>
+  <text x="615" y="484" class="bar-text">13d</text>
+  <text x="15" y="540" class="task-id">7.</text>
+  <text x="45" y="540" class="task-label">Open and review CFP submissions</text>
+  <text x="45" y="552" class="assignee">@alex, @maria</text>
+  <rect x="750" y="520" width="570" height="32" class="task-bar task-bar-overdue"/>
+  <text x="1035" y="540" class="bar-text">19d</text>
+  <text x="15" y="596" class="task-id">8.</text>
+  <text x="45" y="596" class="task-label">Select talks and notify speakers</text>
+  <text x="45" y="608" class="assignee">@alex</text>
+  <rect x="1380" y="576" width="300" height="32" class="task-bar task-bar-in-progress"/>
+  <text x="1530" y="596" class="bar-text">10d</text>
+  <text x="15" y="652" class="task-id">9.</text>
+  <text x="45" y="652" class="task-label">Collect slides and run rehearsals</text>
+  <text x="45" y="664" class="assignee">@alex</text>
+  <rect x="1800" y="632" width="360" height="32" class="task-bar task-bar-pending"/>
+  <text x="1980" y="652" class="bar-text">12d</text>
+  <text x="15" y="708" class="task-id">10.</text>
+  <text x="45" y="708" class="task-label">Build final schedule and session grid</text>
+  <text x="45" y="720" class="assignee">@alex, @jan</text>
+  <rect x="2010" y="688" width="360" height="32" class="task-bar task-bar-pending"/>
+  <text x="2190" y="708" class="bar-text">12d</text>
+  <text x="10" y="765" class="section">Marketing &amp; Tickets</text>
+  <line x1="0" y1="788" x2="3330" y2="788" class="section-line"/>
+  <text x="15" y="820" class="task-id">11.</text>
+  <text x="45" y="820" class="task-label">Launch event website and branding</text>
+  <text x="45" y="832" class="assignee">@sofia</text>
+  <rect x="540" y="800" width="450" height="32" class="task-bar task-bar-overdue"/>
+  <text x="765" y="820" class="bar-text">15d</text>
+  <text x="15" y="876" class="task-id">12.</text>
+  <text x="45" y="876" class="task-label">Early bird ticket sales open</text>
+  <text x="45" y="888" class="assignee">@sofia</text>
+  <rect x="990" y="856" width="570" height="32" class="task-bar task-bar-in-progress"/>
+  <text x="1275" y="876" class="bar-text">19d</text>
+  <text x="15" y="932" class="task-id">13.</text>
+  <text x="45" y="932" class="task-label">Social media campaign and speaker spotlights</text>
+  <text x="45" y="944" class="assignee">@sofia</text>
+  <rect x="1200" y="912" width="960" height="32" class="task-bar task-bar-in-progress"/>
+  <text x="1680" y="932" class="bar-text">32d</text>
+  <text x="15" y="988" class="task-id">14.</text>
+  <text x="45" y="988" class="task-label">Partner and sponsor outreach</text>
+  <text x="45" y="1000" class="assignee">@sofia, @jan</text>
+  <rect x="780" y="968" width="960" height="32" class="task-bar task-bar-in-progress"/>
+  <text x="1260" y="988" class="bar-text">32d</text>
+  <text x="15" y="1044" class="task-id">15.</text>
+  <text x="45" y="1044" class="task-label">Print programmes and attendee badges</text>
+  <text x="45" y="1056" class="assignee">@jan</text>
+  <rect x="2220" y="1024" width="360" height="32" class="task-bar task-bar-pending"/>
+  <text x="2400" y="1044" class="bar-text">12d</text>
+  <text x="10" y="1101" class="section">Technical Setup</text>
+  <line x1="0" y1="1124" x2="3330" y2="1124" class="section-line"/>
+  <text x="15" y="1156" class="task-id">16.</text>
+  <text x="45" y="1156" class="task-label">Configure live-streaming infrastructure</text>
+  <text x="45" y="1168" class="assignee">@alex</text>
+  <rect x="1590" y="1136" width="450" height="32" class="task-bar task-bar-pending"/>
+  <text x="1815" y="1156" class="bar-text">15d</text>
+  <text x="15" y="1212" class="task-id">17.</text>
+  <text x="45" y="1212" class="task-label">Build event companion app and schedule API</text>
+  <text x="45" y="1224" class="assignee">@sofia</text>
+  <rect x="1380" y="1192" width="570" height="32" class="task-bar task-bar-in-progress"/>
+  <text x="1665" y="1212" class="bar-text">19d</text>
+  <text x="15" y="1268" class="task-id">18.</text>
+  <text x="45" y="1268" class="task-label">Set up Wi-Fi, power, and charging stations</text>
+  <text x="45" y="1280" class="assignee">@jan</text>
+  <rect x="2010" y="1248" width="360" height="32" class="task-bar task-bar-pending"/>
+  <text x="2190" y="1268" class="bar-text">12d</text>
+  <text x="15" y="1324" class="task-id">19.</text>
+  <text x="45" y="1324" class="task-label">Test AV, lighting, and recording setup</text>
+  <text x="45" y="1336" class="assignee">@maria, @alex</text>
+  <rect x="2430" y="1304" width="300" height="32" class="task-bar task-bar-pending"/>
+  <text x="2580" y="1324" class="bar-text">10d</text>
+  <text x="10" y="1381" class="section">Final Preparations</text>
+  <line x1="0" y1="1404" x2="3330" y2="1404" class="section-line"/>
+  <text x="15" y="1436" class="task-id">20.</text>
+  <text x="45" y="1436" class="task-label">Volunteer recruitment and briefing</text>
+  <text x="45" y="1448" class="assignee">@jan</text>
+  <rect x="2010" y="1416" width="450" height="32" class="task-bar task-bar-pending"/>
+  <text x="2235" y="1436" class="bar-text">15d</text>
+  <text x="15" y="1492" class="task-id">21.</text>
+  <text x="45" y="1492" class="task-label">Run full dry-run of Day 1 schedule</text>
+  <text x="45" y="1504" class="assignee">@alex, @maria</text>
+  <rect x="2640" y="1472" width="240" height="32" class="task-bar task-bar-pending"/>
+  <text x="2760" y="1492" class="bar-text">8d</text>
+  <text x="15" y="1548" class="task-id">22.</text>
+  <text x="45" y="1548" class="task-label">Ship swag bags and welcome packs</text>
+  <text x="45" y="1560" class="assignee">@sofia</text>
+  <rect x="2550" y="1528" width="330" height="32" class="task-bar task-bar-pending"/>
+  <text x="2715" y="1548" class="bar-text">11d</text>
+  <text x="15" y="1604" class="task-id">23.</text>
+  <text x="45" y="1604" class="task-label">Final vendor confirmations and walk-through</text>
+  <text x="45" y="1616" class="assignee">@maria, @jan</text>
+  <rect x="2850" y="1584" width="240" height="32" class="task-bar task-bar-pending"/>
+  <text x="2970" y="1604" class="bar-text">8d</text>
+  <text x="15" y="1660" class="task-id">24.</text>
+  <text x="45" y="1660" class="task-label">Event day operations and wrap-up</text>
+  <text x="45" y="1672" class="assignee">@Maria, @Alex, @Jan, @Sofia</text>
+  <rect x="3060" y="1640" width="150" height="32" class="task-bar task-bar-pending"/>
+  <text x="3135" y="1660" class="bar-text">5d</text>
+</svg>

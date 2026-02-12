@@ -87,7 +87,8 @@ type spacingConfig struct {
 	verticalGap       int
 	channelSpacing    int
 	cornerRadius      int
-	minNudgeDistance  int
+	minNudgeDistance   int
+	minExitOffset     int // Minimum horizontal distance before first vertical turn
 }
 
 // classifyRoute determines the routing strategy needed for a dependency
@@ -100,8 +101,8 @@ func classifyRoute(from, to *taskPosition) int {
 		return routeDirect
 	}
 
-	// Long distance: spans 5 or more rows
-	if abs(rowDiff) >= 5 {
+	// Long distance: spans 4 or more rows
+	if abs(rowDiff) >= 4 {
 		return routeLongDistance
 	}
 
@@ -145,9 +146,10 @@ func defaultSpacingConfig() spacingConfig {
 	return spacingConfig{
 		baseHorizontalGap: 25, // Generous gap from task bars
 		verticalGap:       15, // Space between rows for routing
-		channelSpacing:    15, // Space between parallel lines
+		channelSpacing:    26, // Space between parallel lines (was 15)
 		cornerRadius:      5,  // Smooth rounded corners
-		minNudgeDistance:  12, // Minimum separation for nudged lines
+		minNudgeDistance:   20, // Minimum separation for nudged lines (was 12)
+		minExitOffset:     18, // Minimum horizontal run before vertical turn
 	}
 }
 
@@ -162,17 +164,18 @@ func calculateAdaptiveSpacing(numDeps, numTasks int) spacingConfig {
 	// Calculate connection density
 	density := float64(numDeps) / float64(numTasks)
 
-	// Increase spacing for dense diagrams
+	// Tighten slightly for dense diagrams (but stay above old baseline of 15)
 	if density > 1.5 {
-		config.baseHorizontalGap = 20
-		config.channelSpacing = 14
-		config.verticalGap = 12
+		config.baseHorizontalGap = 22
+		config.channelSpacing = 22
+		config.verticalGap = 14
 	}
 
+	// Very dense: widen again
 	if density > 2.5 {
-		config.baseHorizontalGap = 25
-		config.channelSpacing = 18
-		config.verticalGap = 16
+		config.baseHorizontalGap = 28
+		config.channelSpacing = 28
+		config.verticalGap = 18
 	}
 
 	return config
@@ -214,8 +217,8 @@ func allocateExitPoints(routes []*routePlan) {
 	})
 
 	from := routes[0].from
-	// Use 70% of bar height for connections (leaving margins)
-	usableHeight := int(float64(from.barHeight) * 0.7)
+	// Use 60% of bar height for connections (keeping them centralized)
+	usableHeight := int(float64(from.barHeight) * 0.6)
 	startY := from.barY + (from.barHeight-usableHeight)/2
 
 	if len(routes) == 1 {
@@ -230,20 +233,19 @@ func allocateExitPoints(routes []*routePlan) {
 	}
 }
 
-// allocateEntryPoints distributes entry Y positions on the left edge of a target bar
+// allocateEntryPoints distributes entry Y positions on the left edge of a target bar.
+// The router will decide at plan time whether to use left-entry or top-entry.
 func allocateEntryPoints(routes []*routePlan) {
 	if len(routes) == 0 {
 		return
 	}
 
-	// Sort by source row index: routes from above first (higher entry), then from below (lower entry)
 	sort.Slice(routes, func(i, j int) bool {
 		return routes[i].from.rowIndex < routes[j].from.rowIndex
 	})
 
 	to := routes[0].to
-	// Use 70% of bar height for connections
-	usableHeight := int(float64(to.barHeight) * 0.7)
+	usableHeight := int(float64(to.barHeight) * 0.6)
 	startY := to.barY + (to.barHeight-usableHeight)/2
 
 	if len(routes) == 1 {
@@ -251,7 +253,6 @@ func allocateEntryPoints(routes []*routePlan) {
 		return
 	}
 
-	// Distribute evenly
 	step := usableHeight / (len(routes) - 1)
 	for i, route := range routes {
 		route.entryY = startY + i*step
@@ -270,19 +271,37 @@ func newChannelGrid(minX, maxX, spacing int) *channelGrid {
 
 // findBestChannel finds the best X position for a vertical segment
 func (g *channelGrid) findBestChannel(minY, maxY, preferredX int, allTasks map[int]*taskPosition, config spacingConfig) int {
+	return g.findBestChannelExcluding(minY, maxY, preferredX, allTasks, config, nil, nil)
+}
+
+// findBestChannelExcluding finds the best X position, optionally skipping
+// specific task bars (source/target) from collision detection.
+func (g *channelGrid) findBestChannelExcluding(minY, maxY, preferredX int, allTasks map[int]*taskPosition, config spacingConfig, excludeA, excludeB *taskPosition) int {
 	if minY > maxY {
 		minY, maxY = maxY, minY
+	}
+
+	// Build filtered task map excluding source and target bars
+	filteredTasks := allTasks
+	if excludeA != nil || excludeB != nil {
+		filteredTasks = make(map[int]*taskPosition, len(allTasks))
+		for id, pos := range allTasks {
+			if pos == excludeA || pos == excludeB {
+				continue
+			}
+			filteredTasks[id] = pos
+		}
 	}
 
 	// Generate candidate positions
 	candidates := g.generateCandidates(preferredX, 25, config.channelSpacing)
 
 	bestScore := -999999
-	bestX := preferredX
+	bestX := -1
+	found := false
 
 	for _, x := range candidates {
-		// Skip if blocked by task bar
-		if g.isBlockedByTask(x, minY, maxY, allTasks) {
+		if g.isBlockedByTask(x, minY, maxY, filteredTasks) {
 			continue
 		}
 
@@ -290,6 +309,19 @@ func (g *channelGrid) findBestChannel(minY, maxY, preferredX int, allTasks map[i
 		if score > bestScore {
 			bestScore = score
 			bestX = x
+			found = true
+		}
+	}
+
+	// If all candidates were blocked, search further right until clear
+	if !found {
+		bestX = preferredX
+		for step := 1; step <= 50; step++ {
+			x := preferredX + step*config.channelSpacing
+			if !g.isBlockedByTask(x, minY, maxY, filteredTasks) {
+				bestX = x
+				break
+			}
 		}
 	}
 
@@ -373,14 +405,15 @@ func (g *channelGrid) rangesOverlap(min1, max1, min2, max2 int) bool {
 
 // isBlockedByTask checks if a vertical line at X from minY to maxY would pass through a task bar
 func (g *channelGrid) isBlockedByTask(x, minY, maxY int, allTasks map[int]*taskPosition) bool {
-	padding := 15 // Generous clearance around task bars for professional appearance
+	hPadding := 12 // Horizontal clearance around task bars
+	vPadding := 16 // Vertical clearance (aggressive to prevent near-misses)
 
 	for _, task := range allTasks {
 		// Check horizontal overlap (line X is within task horizontal range plus padding)
-		if x >= task.barX-padding && x <= task.barX+task.barWidth+padding {
+		if x >= task.barX-hPadding && x <= task.barX+task.barWidth+hPadding {
 			// Check vertical overlap
-			taskMinY := task.barY - 5  // Small vertical padding too
-			taskMaxY := task.barY + task.barHeight + 5
+			taskMinY := task.barY - vPadding
+			taskMaxY := task.barY + task.barHeight + vPadding
 			if g.rangesOverlap(minY, maxY, taskMinY, taskMaxY) {
 				return true
 			}
@@ -402,9 +435,15 @@ func (g *channelGrid) markUsed(x, minY, maxY, routeID int) {
 func createRoutePlans(deps []dependency, positions map[int]*taskPosition, config spacingConfig) []*routePlan {
 	routes := make([]*routePlan, 0, len(deps))
 
-	// Create initial route plans
+	// Create initial route plans (downward-only: skip upward dependencies)
 	for i, dep := range deps {
 		if dep.from == nil || dep.to == nil {
+			continue
+		}
+
+		// Only render downward or same-row dependencies.
+		// Upward connectors cause most visual chaos in Gantt charts.
+		if dep.to.rowIndex < dep.from.rowIndex {
 			continue
 		}
 
@@ -436,15 +475,16 @@ func createRoutePlans(deps []dependency, positions map[int]*taskPosition, config
 		if pos.barX < minX {
 			minX = pos.barX
 		}
-		if pos.barX+pos.barWidth > maxX {
-			maxX = pos.barX + pos.barWidth + 200
+		right := pos.barX + pos.barWidth
+		if right > maxX {
+			maxX = right
 		}
 	}
-	// Ensure minX provides some space to the left of tasks for routing
 	minX = minX - config.baseHorizontalGap*4
 	if minX < 0 {
 		minX = 0
 	}
+	maxX = maxX + 200
 	grid := newChannelGrid(minX, maxX, config.channelSpacing)
 
 	// Plan routes in priority order
@@ -455,42 +495,44 @@ func createRoutePlans(deps []dependency, positions map[int]*taskPosition, config
 	return routes
 }
 
-// planRoute selects and executes the appropriate routing strategy
+// planRoute creates a clean L-shaped connector following industry-standard Gantt chart conventions:
+// source right edge → short horizontal stub → vertical drop in the row gap → horizontal into target left edge.
+// Always enters the target from the left side.
 func planRoute(route *routePlan, grid *channelGrid, allTasks map[int]*taskPosition, config spacingConfig, routeIdx int) {
-	const arrowInset = 5 // Space before target bar for arrowhead
+	const arrowInset = 5
 
 	startX := route.from.barX + route.from.barWidth
 	endX := route.to.barX - arrowInset
 
-	switch route.routeType {
-	case routeDirect:
-		planDirectRoute(route, startX, endX)
-	case routeSimpleDown, routeSimpleUp:
-		planSimpleLRoute(route, grid, allTasks, config, startX, endX, routeIdx)
-	case routeWrapAround:
-		planWrapAroundRoute(route, grid, allTasks, config, startX, endX, routeIdx)
-	case routeLongDistance:
-		planLongDistanceRoute(route, grid, allTasks, config, startX, endX, routeIdx)
-	default:
-		planSimpleLRoute(route, grid, allTasks, config, startX, endX, routeIdx)
+	// Same row, clear horizontal gap → direct horizontal line
+	if route.routeType == routeDirect {
+		midY := (route.exitY + route.entryY) / 2
+		route.segments = []routeSegment{
+			{x1: startX, y1: midY, x2: endX, y2: midY, direction: "horizontal"},
+		}
+		return
 	}
-}
 
-// planDirectRoute creates a simple horizontal line
-func planDirectRoute(route *routePlan, startX, endX int) {
-	// For direct routes, use midpoint Y
-	midY := (route.exitY + route.entryY) / 2
-	route.segments = []routeSegment{
-		{x1: startX, y1: midY, x2: endX, y2: midY, direction: "horizontal"},
+	// ---- Simple L-shape router (always left-entry) ----
+	// The vertical channel sits in the gap between source end and target start.
+	// Preferred: midpoint between source right edge and target left edge.
+	// Fallback: just past the source bar with a small offset.
+	midGap := (startX + endX) / 2
+	preferredX := startX + 12 // Small stub from source
+	if midGap > preferredX && midGap < endX {
+		preferredX = midGap
 	}
-}
 
-// planSimpleLRoute creates an L-shaped path with one vertical segment
-func planSimpleLRoute(route *routePlan, grid *channelGrid, allTasks map[int]*taskPosition, config spacingConfig, startX, endX int, routeIdx int) {
-	// Position the vertical segment closer to the source for cleaner appearance
-	// This creates a "drop down then go right" pattern
-	preferredX := startX + config.baseHorizontalGap
+	// Clamp preferred to stay left of target
+	if preferredX > endX-8 {
+		preferredX = endX - 8
+	}
+	// But never go left of source end
+	if preferredX < startX+8 {
+		preferredX = startX + 8
+	}
 
+	// Y range: from source exit to target entry
 	var minY, maxY int
 	if route.exitY < route.entryY {
 		minY, maxY = route.exitY, route.entryY
@@ -498,8 +540,18 @@ func planSimpleLRoute(route *routePlan, grid *channelGrid, allTasks map[int]*tas
 		minY, maxY = route.entryY, route.exitY
 	}
 
-	channelX := grid.findBestChannel(minY, maxY, preferredX, allTasks, config)
+	// Find best channel, excluding source and target bars from collision check
+	channelX := grid.findBestChannelExcluding(minY, maxY, preferredX, allTasks, config, route.from, route.to)
 
+	// Keep channel between source end and target start when possible
+	if channelX < startX+8 {
+		channelX = startX + 8
+	}
+	if channelX > endX-8 {
+		channelX = endX - 8
+	}
+
+	// L-shape: H stub → V drop → H into target left
 	route.segments = []routeSegment{
 		{x1: startX, y1: route.exitY, x2: channelX, y2: route.exitY, direction: "horizontal"},
 		{x1: channelX, y1: route.exitY, x2: channelX, y2: route.entryY, direction: "vertical"},
@@ -507,66 +559,6 @@ func planSimpleLRoute(route *routePlan, grid *channelGrid, allTasks map[int]*tas
 	}
 
 	grid.markUsed(channelX, minY, maxY, routeIdx)
-}
-
-// planWrapAroundRoute creates a clean path when target overlaps horizontally with source
-func planWrapAroundRoute(route *routePlan, grid *channelGrid, allTasks map[int]*taskPosition, config spacingConfig, startX, endX int, routeIdx int) {
-	// Use generous spacing for professional appearance
-	const minGap = 25 // Minimum gap from task bars
-
-	goingDown := route.to.rowIndex > route.from.rowIndex
-
-	// For wrap-around, we route: right from source → down to below row → left to target
-	// This creates a clean 3-segment path
-
-	// Find vertical channel position - should be to the RIGHT of both source end and target start
-	// This ensures the line doesn't backtrack unnecessarily
-	channelX := startX + minGap
-
-	// Make sure the channel is clear
-	var minY, maxY int
-	if goingDown {
-		minY = route.exitY
-		maxY = route.entryY
-	} else {
-		minY = route.entryY
-		maxY = route.exitY
-	}
-	channelX = grid.findBestChannel(minY, maxY, channelX, allTasks, config)
-
-	// Simple 3-segment path: horizontal right, vertical down/up, horizontal to target
-	route.segments = []routeSegment{
-		{x1: startX, y1: route.exitY, x2: channelX, y2: route.exitY, direction: "horizontal"},
-		{x1: channelX, y1: route.exitY, x2: channelX, y2: route.entryY, direction: "vertical"},
-		{x1: channelX, y1: route.entryY, x2: endX, y2: route.entryY, direction: "horizontal"},
-	}
-
-	grid.markUsed(channelX, minY, maxY, routeIdx)
-}
-
-// planLongDistanceRoute creates a path for dependencies spanning many rows
-// Uses an extended simple L-shape when possible, otherwise falls back to wrap-around
-func planLongDistanceRoute(route *routePlan, grid *channelGrid, allTasks map[int]*taskPosition, config spacingConfig, startX, endX int, routeIdx int) {
-	horizontalGap := endX - startX
-
-	// If there's enough horizontal space, use a simple L-shape with a channel on the right side
-	if horizontalGap > config.baseHorizontalGap*3 {
-		// Find a channel between source and target
-		preferredX := startX + config.baseHorizontalGap*2
-		channelX := grid.findBestChannel(route.exitY, route.entryY, preferredX, allTasks, config)
-
-		route.segments = []routeSegment{
-			{x1: startX, y1: route.exitY, x2: channelX, y2: route.exitY, direction: "horizontal"},
-			{x1: channelX, y1: route.exitY, x2: channelX, y2: route.entryY, direction: "vertical"},
-			{x1: channelX, y1: route.entryY, x2: endX, y2: route.entryY, direction: "horizontal"},
-		}
-
-		grid.markUsed(channelX, route.exitY, route.entryY, routeIdx)
-		return
-	}
-
-	// Otherwise, use wrap-around routing
-	planWrapAroundRoute(route, grid, allTasks, config, startX, endX, routeIdx)
 }
 
 // detectCrossings finds all points where routes cross each other
@@ -673,10 +665,13 @@ func assignCrossingColors(routes []*routePlan, crossings []crossing) {
 		}
 	}
 
-	// Apply colors to routes
+	// Apply colors only to routes that participate in crossings
 	for i, route := range routes {
-		colorIdx := routeColors[i]
-		route.color = crossingColors[colorIdx]
+		if _, hasCrossing := crossesMap[i]; hasCrossing {
+			colorIdx := routeColors[i]
+			route.color = crossingColors[colorIdx]
+		}
+		// Routes without crossings keep color="" so they use the default ArrowColor
 	}
 }
 
@@ -849,21 +844,21 @@ func NewSVGRenderer() *SVGRenderer {
 	return &SVGRenderer{
 		LeftMargin:     300,
 		TopMargin:      60,
-		RowHeight:      40,
-		RowPadding:     8,
+		RowHeight:      56,
+		RowPadding:     12,
 		PixelsPerDay:   30,
 		SectionPadding: 20,
 
-		PendingColor:    "#4A90D9", // Blue
-		InProgressColor: "#F5A623", // Orange
-		CompletedColor:  "#7CB342", // Green
-		OverdueColor:    "#D0021B", // Red
+		PendingColor:    "#3B82F6", // Blue
+		InProgressColor: "#F59E0B", // Amber
+		CompletedColor:  "#10B981", // Emerald
+		OverdueColor:    "#EF4444", // Red
 		GridColor:       "#E0E0E0",
 		TextColor:       "#333333",
 		SectionColor:    "#666666",
 		HeaderBgColor:   "#F5F5F5",
 		TodayColor:      "#FF6B6B", // Coral red
-		ArrowColor:      "#9E9E9E", // Neutral gray
+		ArrowColor:      "rgba(0,0,0,0.22)", // Subtle guide wire
 
 		ShowDependencies: true,
 		ShowTodayMarker:  true,
@@ -895,8 +890,7 @@ func (r *SVGRenderer) Render(w io.Writer, project *model.Project) error {
 	}
 	chartHeight := totalRows*r.RowHeight + r.TopMargin
 
-	// Total SVG dimensions
-	svgWidth := r.LeftMargin + chartWidth + 20
+	// Total SVG dimensions -- will be finalized after counting corridor routes
 	svgHeight := chartHeight + 20
 
 	// Build task position map for dependency arrows
@@ -932,6 +926,8 @@ func (r *SVGRenderer) Render(w io.Writer, project *model.Project) error {
 		dependencies[i].from = taskPositions[dependencies[i].fromID]
 		dependencies[i].to = taskPositions[dependencies[i].toID]
 	}
+
+	svgWidth := r.LeftMargin + chartWidth + 60 // Extra right margin for connector trunk lines
 
 	// Start SVG
 	fmt.Fprintf(w, `<?xml version="1.0" encoding="UTF-8"?>
@@ -1027,16 +1023,20 @@ func (r *SVGRenderer) calculateTaskPosition(task *model.Task, y int, startDate t
 // writeStyles outputs the CSS styles for the SVG.
 func (r *SVGRenderer) writeStyles(w io.Writer) {
 	fmt.Fprintf(w, `  <defs>
+    <filter id="barShadow" x="-10%%" y="-10%%" width="120%%" height="120%%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.12"/>
+    </filter>
     <style type="text/css">
-      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 600; fill: %s; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 22px; font-weight: 600; fill: %s; }
       .section { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 600; fill: %s; }
-      .task-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: %s; }
-      .task-id { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: %s; font-weight: 600; }
-      .assignee { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: #888888; }
+      .task-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 500; fill: %s; }
+      .task-id { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; fill: #6B7280; font-weight: 600; }
+      .assignee { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #6B7280; }
       .timeline-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: %s; text-anchor: middle; }
-      .grid-line { stroke: %s; stroke-width: 1; }
+      .grid-line { stroke: rgba(0,0,0,0.05); stroke-width: 1; }
+      .grid-line-month { stroke: rgba(0,0,0,0.10); stroke-width: 1; }
       .section-line { stroke: %s; stroke-width: 2; }
-      .task-bar { rx: 4; ry: 4; }
+      .task-bar { rx: 6; ry: 6; filter: url(#barShadow); }
       .task-bar-pending { fill: %s; }
       .task-bar-in-progress { fill: %s; }
       .task-bar-completed { fill: %s; }
@@ -1044,30 +1044,30 @@ func (r *SVGRenderer) writeStyles(w io.Writer) {
       .bar-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; fill: white; text-anchor: middle; font-weight: 500; }
       .today-line { stroke: %s; stroke-width: 2; stroke-dasharray: 6,4; }
       .today-label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 9px; fill: %s; text-anchor: middle; font-weight: 500; }
-      .dependency-line { stroke: %s; stroke-width: 1.5; fill: none; }
+      .dependency-line { stroke: rgba(0,0,0,0.22); stroke-width: 1; fill: none; }
     </style>
   </defs>
-`, r.TextColor, r.SectionColor, r.TextColor, r.PendingColor,
-		r.TextColor, r.GridColor, r.GridColor,
+`, r.TextColor, r.SectionColor, r.TextColor,
+		r.TextColor, r.GridColor,
 		r.PendingColor, r.InProgressColor, r.CompletedColor, r.OverdueColor,
-		r.TodayColor, r.TodayColor, r.ArrowColor)
+		r.TodayColor, r.TodayColor)
 }
 
 // writeMarkers outputs SVG marker definitions for arrows.
 func (r *SVGRenderer) writeMarkers(w io.Writer) {
 	fmt.Fprintf(w, `  <defs>
 `)
-	// Default arrowhead
-	fmt.Fprintf(w, `    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="%s"/>
+	// Default arrowhead (small, subtle)
+	fmt.Fprintf(w, `    <marker id="arrow" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="%s" opacity="0.7"/>
     </marker>
 `, r.ArrowColor)
 
 	// Color-specific arrowheads for crossing differentiation
 	for _, color := range crossingColors {
 		colorID := strings.TrimPrefix(color, "#")
-		fmt.Fprintf(w, `    <marker id="arrow-%s" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L8,3 L0,6 L2,3 Z" fill="%s"/>
+		fmt.Fprintf(w, `    <marker id="arrow-%s" markerWidth="5" markerHeight="4" refX="4" refY="2" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L5,2 L0,4 L1.2,2 Z" fill="%s" opacity="0.7"/>
     </marker>
 `, colorID, color)
 	}
@@ -1095,17 +1095,25 @@ func (r *SVGRenderer) drawTimeline(w io.Writer, startDate, endDate time.Time) {
 	}
 }
 
-// drawGridLines draws vertical grid lines for weeks.
+// drawGridLines draws subtle vertical grid lines (first of month + bi-weekly Mondays).
 func (r *SVGRenderer) drawGridLines(w io.Writer, startDate, endDate time.Time, chartHeight int) {
 	current := startDate
+	weekCount := 0
 	for !current.After(endDate) {
 		dayOffset := int(current.Sub(startDate).Hours() / 24)
 		x := r.LeftMargin + dayOffset*r.PixelsPerDay
 
-		// Draw line for Mondays
-		if current.Weekday() == time.Monday {
-			fmt.Fprintf(w, `  <line x1="%d" y1="%d" x2="%d" y2="%d" class="grid-line"/>
+		if current.Day() == 1 {
+			// First of month: slightly stronger line
+			fmt.Fprintf(w, `  <line x1="%d" y1="%d" x2="%d" y2="%d" class="grid-line-month"/>
 `, x, r.TopMargin, x, chartHeight)
+		} else if current.Weekday() == time.Monday {
+			// Bi-weekly Monday lines
+			if weekCount%2 == 0 {
+				fmt.Fprintf(w, `  <line x1="%d" y1="%d" x2="%d" y2="%d" class="grid-line"/>
+`, x, r.TopMargin, x, chartHeight)
+			}
+			weekCount++
 		}
 
 		current = current.AddDate(0, 0, 1)
@@ -1124,7 +1132,11 @@ func (r *SVGRenderer) drawTodayMarker(w io.Writer, startDate, endDate time.Time,
 	dayOffset := int(today.Sub(startDate).Hours() / 24)
 	x := r.LeftMargin + dayOffset*r.PixelsPerDay
 
-	// Draw the vertical line
+	// Draw a light band behind the line
+	fmt.Fprintf(w, `  <rect x="%d" width="6" y="%d" height="%d" fill="rgba(255,107,107,0.08)"/>
+`, x-3, r.TopMargin, chartHeight-r.TopMargin)
+
+	// Draw the vertical line over the band
 	fmt.Fprintf(w, `  <line x1="%d" y1="%d" x2="%d" y2="%d" class="today-line"/>
 `, x, r.TopMargin-5, x, chartHeight)
 
@@ -1139,20 +1151,13 @@ func (r *SVGRenderer) drawTask(w io.Writer, task *model.Task, y int, startDate t
 	fmt.Fprintf(w, `  <text x="15" y="%d" class="task-id">%d.</text>
 `, y+r.RowHeight/2+4, task.ID)
 
-	// Task description (truncate if too long)
-	desc := task.Description
-	if len(desc) > 30 {
-		desc = desc[:27] + "..."
-	}
+	// Task description
 	fmt.Fprintf(w, `  <text x="45" y="%d" class="task-label">%s</text>
-`, y+r.RowHeight/2+4, html.EscapeString(desc))
+`, y+r.RowHeight/2+4, html.EscapeString(task.Description))
 
 	// Assignees
 	if len(task.Assignees) > 0 {
 		assigneeStr := "@" + strings.Join(task.Assignees, ", @")
-		if len(assigneeStr) > 25 {
-			assigneeStr = assigneeStr[:22] + "..."
-		}
 		fmt.Fprintf(w, `  <text x="45" y="%d" class="assignee">%s</text>
 `, y+r.RowHeight/2+16, html.EscapeString(assigneeStr))
 	}
@@ -1193,22 +1198,14 @@ func (r *SVGRenderer) drawTask(w io.Writer, task *model.Task, y int, startDate t
 `, barX+barWidth/2, barY+barHeight/2+4, durationStr)
 	}
 
-	// Row separator
-	fmt.Fprintf(w, `  <line x1="0" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="0.5"/>
-`, y+r.RowHeight, r.LeftMargin+1000, y+r.RowHeight, r.GridColor)
 }
 
-// drawDependencyArrows draws clean elbow connectors between dependent tasks.
-// Standard Gantt chart "Finish-to-Start" connectors: from end of source to start of target.
+// drawDependencyArrows uses the advanced routing engine for clean, optimized connectors.
+// Uses channel allocation, crossing detection, nudging, and route prioritization.
 func (r *SVGRenderer) drawDependencyArrows(w io.Writer, deps []dependency, allTasks map[int]*taskPosition) {
 	if len(deps) == 0 {
 		return
 	}
-
-	const (
-		cornerRadius = 5  // Rounded corner radius
-		minGap       = 15 // Minimum horizontal gap for vertical line placement
-	)
 
 	// Sort dependencies for consistent rendering
 	sort.Slice(deps, func(i, j int) bool {
@@ -1218,82 +1215,144 @@ func (r *SVGRenderer) drawDependencyArrows(w io.Writer, deps []dependency, allTa
 		return deps[i].toID < deps[j].toID
 	})
 
-	// Track used vertical channels to avoid overlapping lines
-	usedChannels := make(map[int]bool)
+	// 1. Calculate adaptive spacing based on diagram density
+	config := calculateAdaptiveSpacing(len(deps), len(allTasks))
 
-	// Count connections for Y offset calculation
-	outCount := make(map[int]int)
-	outIndex := make(map[int]int)
-	inCount := make(map[int]int)
-	inIndex := make(map[int]int)
+	// 2. Create optimized route plans with channel allocation
+	routes := createRoutePlans(deps, allTasks, config)
 
-	for _, dep := range deps {
-		outCount[dep.fromID]++
-		inCount[dep.toID]++
-	}
+	// 3. Detect crossings between routes
+	crossings := detectCrossings(routes)
 
-	for _, dep := range deps {
-		if dep.from == nil || dep.to == nil {
+	// 4. Assign different colors to crossing routes for visual differentiation
+	assignCrossingColors(routes, crossings)
+
+	// 5. Nudge overlapping parallel segments apart
+	nudgeOverlappingSegments(routes, config)
+
+	// 6. Render each route individually as an SVG path
+	for _, route := range routes {
+		if len(route.segments) == 0 {
 			continue
 		}
 
-		outIdx := outIndex[dep.fromID]
-		outTotal := outCount[dep.fromID]
-		outIndex[dep.fromID]++
-
-		inIdx := inIndex[dep.toID]
-		inTotal := inCount[dep.toID]
-		inIndex[dep.toID]++
-
-		// Start: right edge of source bar, centered vertically (with offset for multiple)
-		startX := dep.from.barX + dep.from.barWidth
-		startY := dep.from.barY + dep.from.barHeight/2
-		if outTotal > 1 {
-			spread := dep.from.barHeight * 2 / 3
-			startY = dep.from.barY + dep.from.barHeight/6 + (spread * outIdx / (outTotal - 1))
+		color := route.color
+		if color == "" {
+			color = r.ArrowColor
+		}
+		markerRef := "url(#arrow)"
+		if color != r.ArrowColor && color != "" {
+			colorID := strings.TrimPrefix(color, "#")
+			markerRef = fmt.Sprintf("url(#arrow-%s)", colorID)
 		}
 
-		// End: left edge of target bar, centered vertically (with offset for multiple)
-		endX := dep.to.barX
-		endY := dep.to.barY + dep.to.barHeight/2
-		if inTotal > 1 {
-			spread := dep.to.barHeight * 2 / 3
-			endY = dep.to.barY + dep.to.barHeight/6 + (spread * inIdx / (inTotal - 1))
-		}
-
-		// Determine the vertical channel X position
-		var channelX int
-
-		// Key insight: The vertical line must be placed where it won't cross over task bars
-		// If target starts AFTER source ends: place channel between them
-		// If target starts BEFORE source ends (overlap): place channel AFTER both task bars
-
-		sourceEndX := dep.from.barX + dep.from.barWidth
-		targetEndX := dep.to.barX + dep.to.barWidth
-
-		if endX > startX+minGap {
-			// Target is clearly to the right - simple case
-			// Place vertical channel shortly after source ends
-			channelX = startX + minGap
-		} else {
-			// Target overlaps or is to the left of source end
-			// Place vertical channel AFTER the rightmost point of both tasks
-			rightMost := max(sourceEndX, targetEndX)
-			channelX = rightMost + minGap
-		}
-
-		// Avoid overlapping with other vertical channels
-		for usedChannels[channelX] {
-			channelX += 12
-		}
-		usedChannels[channelX] = true
-
-		// Build the path
-		path := r.buildConnectorPath(startX, startY, endX, endY, channelX, cornerRadius)
-
-		fmt.Fprintf(w, `    <path d="%s" stroke="%s" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
-`, path, r.ArrowColor)
+		path := renderRouteAsPath(route.segments, config.cornerRadius)
+		fmt.Fprintf(w, `    <path d="%s" stroke="%s" stroke-width="1" fill="none" marker-end="%s"/>
+`, path, color, markerRef)
 	}
+}
+
+// renderRouteAsPath converts a series of route segments into an SVG path string
+// with rounded corners (quadratic Bezier curves) at each junction.
+func renderRouteAsPath(segments []routeSegment, radius int) string {
+	if len(segments) == 0 {
+		return ""
+	}
+
+	var path strings.Builder
+
+	// Single segment: straight line
+	if len(segments) == 1 {
+		seg := segments[0]
+		path.WriteString(fmt.Sprintf("M%d,%d", seg.x1, seg.y1))
+		if seg.direction == "horizontal" {
+			path.WriteString(fmt.Sprintf(" H%d", seg.x2))
+		} else {
+			path.WriteString(fmt.Sprintf(" V%d", seg.y2))
+		}
+		return path.String()
+	}
+
+	// Start at the beginning of the first segment
+	path.WriteString(fmt.Sprintf("M%d,%d", segments[0].x1, segments[0].y1))
+
+	for i := 0; i < len(segments); i++ {
+		seg := segments[i]
+		isLast := i == len(segments)-1
+
+		if isLast {
+			// Last segment: draw straight to end
+			if seg.direction == "horizontal" {
+				path.WriteString(fmt.Sprintf(" H%d", seg.x2))
+			} else {
+				path.WriteString(fmt.Sprintf(" V%d", seg.y2))
+			}
+		} else {
+			// Not last: draw to near the junction, then round corner into next segment
+			next := segments[i+1]
+			r := radius
+
+			// Clamp radius to half the segment length to avoid overshooting
+			segLen := segmentLength(seg)
+			nextLen := segmentLength(next)
+			if r > segLen/2 {
+				r = segLen / 2
+			}
+			if r > nextLen/2 {
+				r = nextLen / 2
+			}
+			if r < 1 {
+				r = 1
+			}
+
+			// Junction point is at (seg.x2, seg.y2) == (next.x1, next.y1)
+			jx, jy := seg.x2, seg.y2
+
+			if seg.direction == "horizontal" {
+				// Horizontal segment: draw H to just before junction
+				if seg.x2 > seg.x1 {
+					path.WriteString(fmt.Sprintf(" H%d", jx-r))
+				} else {
+					path.WriteString(fmt.Sprintf(" H%d", jx+r))
+				}
+
+				// Round corner: Q(junction, junction) to start of next segment offset
+				if next.direction == "vertical" {
+					if next.y2 > next.y1 {
+						path.WriteString(fmt.Sprintf(" Q%d,%d %d,%d", jx, jy, jx, jy+r))
+					} else {
+						path.WriteString(fmt.Sprintf(" Q%d,%d %d,%d", jx, jy, jx, jy-r))
+					}
+				}
+			} else {
+				// Vertical segment: draw V to just before junction
+				if seg.y2 > seg.y1 {
+					path.WriteString(fmt.Sprintf(" V%d", jy-r))
+				} else {
+					path.WriteString(fmt.Sprintf(" V%d", jy+r))
+				}
+
+				// Round corner: Q(junction, junction) to start of next segment offset
+				if next.direction == "horizontal" {
+					if next.x2 > next.x1 {
+						path.WriteString(fmt.Sprintf(" Q%d,%d %d,%d", jx, jy, jx+r, jy))
+					} else {
+						path.WriteString(fmt.Sprintf(" Q%d,%d %d,%d", jx, jy, jx-r, jy))
+					}
+				}
+			}
+		}
+	}
+
+	return path.String()
+}
+
+// segmentLength returns the length of a route segment in pixels.
+func segmentLength(seg routeSegment) int {
+	if seg.direction == "horizontal" {
+		return abs(seg.x2 - seg.x1)
+	}
+	return abs(seg.y2 - seg.y1)
 }
 
 // buildConnectorPath creates an elbow connector path with proper routing
