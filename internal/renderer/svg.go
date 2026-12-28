@@ -1122,7 +1122,14 @@ func (r *SVGRenderer) drawGridLines(w io.Writer, startDate, endDate time.Time, c
 
 // drawTodayMarker draws a vertical line for today's date.
 func (r *SVGRenderer) drawTodayMarker(w io.Writer, startDate, endDate time.Time, chartHeight int) {
-	today := time.Date(r.Now.Year(), r.Now.Month(), r.Now.Day(), 0, 0, 0, 0, r.Now.Location())
+	// Compare calendar dates without time zone offsets or daylight saving shifts.
+	calendarDay := func(t time.Time) time.Time {
+		year, month, day := t.Date()
+		return time.Date(year, month, day, 0, 0, 0, 0, time.UTC)
+	}
+	today := calendarDay(r.Now)
+	startDate = calendarDay(startDate)
+	endDate = calendarDay(endDate)
 
 	// Only draw if today is within the chart range
 	if today.Before(startDate) || today.After(endDate) {
@@ -1130,7 +1137,7 @@ func (r *SVGRenderer) drawTodayMarker(w io.Writer, startDate, endDate time.Time,
 	}
 
 	dayOffset := int(today.Sub(startDate).Hours() / 24)
-	x := r.LeftMargin + dayOffset*r.PixelsPerDay
+	x := r.LeftMargin + dayOffset*r.PixelsPerDay + r.PixelsPerDay/2
 
 	// Draw a light band behind the line
 	fmt.Fprintf(w, `  <rect x="%d" width="6" y="%d" height="%d" fill="rgba(255,107,107,0.08)"/>
